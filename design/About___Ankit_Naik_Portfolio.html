@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Ankit Naik Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="793375508b34086b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-off-white': '#F3F1ED',
+        'near-black': '#0E0E0E',
+        'charcoal-card': '#181818',
+        'primary': '#D6370B',
+        'on-primary': '#FFFFFF',
+        'vivid-orange': '#FF4F1F',
+        'vivid-orange-hover': '#E64114',
+        'muted-gray': '#9A9A96',
+        'muted-gray-dark': '#6E6E6A',
+        'surface-white': '#FFFFFF',
+        'surface-cream': '#FAF9F6',
+        'surface-tint': '#EAE7E1',
+        'outline-hairline': '#DEDAD2',
+        'outline-dark': '#2A2A2A',
+        'status-green': '#22C55E',
+        'accent-teal': '#1F5D55',
+        'accent-lavender': '#E4DDF8',
+        'accent-sage': '#D7DDD6',
+        'accent-sand': '#E7DFD5',
+        'on-surface': '#0E0E0E',
+        'on-dark': '#FFFFFF',
+        'on-accent': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-pad': '36px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-x-desktop': '80px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['96px', { lineHeight: '0.92', letterSpacing: '-0.04em', fontWeight: '700' }],
+        'display-hero-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'display-lg': ['72px', { lineHeight: '0.96', letterSpacing: '-0.035em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'headline-xl': ['56px', { lineHeight: '1.0', letterSpacing: '-0.03em', fontWeight: '600' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '1.08', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '1.12', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '1.25', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '1.45', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.5', letterSpacing: '-0.005em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.45', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.2', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '1.35', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '450ms',
+        'scroll-reveal': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'scroll-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .footer-wordmark {
+      font-size: clamp(4.5rem, 23vw, 20rem);
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-warm-off-white text-on-surface font-body antialiased selection:bg-vivid-orange selection:text-on-primary">
+
+  <!-- Sticky Navigation Shell (Identical to Home) -->
+  <header class="sticky top-0 z-50 w-full bg-warm-off-white/95 border-b border-outline-hairline">
+    <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop py-3.5 flex items-center justify-between gap-4">
+      <!-- Left: Wordmark + Availability -->
+      <div class="flex items-center gap-6">
+        <a href="../home/Home.html" class="font-headline text-title-lg font-bold tracking-tight text-near-black shrink-0">Ankit</a>
+        <div class="hidden xl:flex flex-col border-l border-outline-hairline pl-5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-status-green shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-near-black">Available for projects from January</span>
+          </div>
+          <a href="mailto:ankit.naik@devstudio.in" data-design-text-token="mono-md" class="font-mono text-mono-md text-muted-gray-dark hover:text-near-black transition-colors">ankit.naik@devstudio.in</a>
+        </div>
+      </div>
+
+      <!-- Center/Right: Floating Nav Pill + CTA -->
+      <div class="hidden lg:flex items-center gap-3 relative">
+        <nav aria-label="Primary" class="flex items-center gap-1 rounded-full bg-surface-white border border-outline-hairline px-2 py-1.5">
+          <a href="../home/Home.html#works" data-design-text-token="label-lg" class="font-label text-label-lg text-near-black px-4 py-1.5 rounded-full hover:bg-surface-tint transition-colors duration-state-change">Works</a>
+          <div class="relative">
+            <button id="services-menu-btn" type="button" aria-expanded="false" aria-controls="services-mega-menu" data-design-text-token="label-lg" class="inline-flex items-center gap-1 font-label text-label-lg text-near-black px-4 py-1.5 rounded-full hover:bg-surface-tint transition-colors duration-state-change">
+              <span>Services</span>
+              <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change" id="services-chevron">expand_more</span>
+            </button>
+
+            <!-- Services Mega-Menu Dropdown -->
+            <div id="services-mega-menu" hidden class="absolute right-0 top-full mt-3 w-[680px] rounded-2xl bg-surface-white border border-outline-hairline p-6 shadow-xl z-50">
+              <div class="grid grid-cols-12 gap-6 items-stretch">
+                <div class="col-span-7 divide-y divide-outline-hairline">
+                  <a href="../home/Home.html#services" class="flex items-start gap-4 py-3 group hover:pl-1 transition-all duration-state-change">
+                    <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums pt-0.5">01</span>
+                    <div>
+                      <p class="font-title text-body-lg font-medium text-near-black group-hover:text-primary">Web design</p>
+                      <p class="font-body text-body-sm text-muted-gray-dark">Custom websites designed from a blank page for clarity.</p>
+                    </div>
+                  </a>
+                  <a href="../home/Home.html#services" class="flex items-start gap-4 py-3 group hover:pl-1 transition-all duration-state-change">
+                    <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums pt-0.5">02</span>
+                    <div>
+                      <p class="font-title text-body-lg font-medium text-near-black group-hover:text-primary">Development</p>
+                      <p class="font-body text-body-sm text-muted-gray-dark">Pixel-perfect builds that load fast and scale cleanly.</p>
+                    </div>
+                  </a>
+                  <a href="../home/Home.html#services" class="flex items-start gap-4 py-3 group hover:pl-1 transition-all duration-state-change">
+                    <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums pt-0.5">03</span>
+                    <div>
+                      <p class="font-title text-body-lg font-medium text-near-black group-hover:text-primary">E-commerce</p>
+                      <p class="font-body text-body-sm text-muted-gray-dark">Storefronts built to convert from product page to checkout.</p>
+                    </div>
+                  </a>
+                  <a href="../home/Home.html#services" class="flex items-start gap-4 py-3 group hover:pl-1 transition-all duration-state-change">
+                    <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums pt-0.5">04</span>
+                    <div>
+                      <p class="font-title text-body-lg font-medium text-near-black group-hover:text-primary">UI/UX</p>
+                      <p class="font-body text-body-sm text-muted-gray-dark">Structure, wireframes, and flows grounded in real usage.</p>
+                    </div>
+                  </a>
+                  <a href="../home/Home.html#services" class="flex items-start gap-4 py-3 group hover:pl-1 transition-all duration-state-change">
+                    <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums pt-0.5">05</span>
+                    <div>
+                      <p class="font-title text-body-lg font-medium text-near-black group-hover:text-primary">Care &amp; support</p>
+                      <p class="font-body text-body-sm text-muted-gray-dark">Updates, speed tuning, and technical support after launch.</p>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-span-5 flex flex-col justify-between gap-4 bg-accent-lavender/50 rounded-xl p-4">
+                  <div class="overflow-hidden rounded-lg">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7SadtIFnkZVpGitjI8O4CNApKD_tkm42kr_FfdWtHXS9Mwauc3W56anBNQUpKhAGqs2TYvqOM_5R41-pk_ldN8B9NJ9EO1nZfqprPCL6iRNfYROcLQ3TSjo0oazTnYBvgLdB5EZwAzobfjw0w5mxYmM1WWpdad06qCWUE5uSzxxUZKaHpxWTjF4Dr45Gt_VOrB28yS8wdq7WEmTdfcx6ypLT-FavIt4ZGgjQbWoOnppnZ1aQOkZyeeQ" alt="UI and web design preview" class="w-full h-44 object-cover" data-stitch-original-src="28dbc714a9bef34b===../../images/service_preview.jpg">
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <a href="../home/Home.html#services" class="font-label text-label-lg underline underline-offset-4 text-near-black hover:text-primary">All services</a>
+                    <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary pl-4 pr-1.5 py-1.5">
+                      <span class="font-label text-label-lg">Start a project</span>
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-white text-near-black">
+                        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="About.html" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-near-black bg-surface-tint px-4 py-1.5 rounded-full">About</a>
+          <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-near-black px-4 py-1.5 rounded-full hover:bg-surface-tint transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center gap-3 rounded-full bg-primary hover:bg-vivid-orange-hover text-on-primary pl-5 pr-2 py-2 transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-near-black">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Start a project</span>
+          <span aria-hidden="true" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-white text-near-black transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5">
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-white border border-outline-hairline text-near-black">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" hidden class="lg:hidden border-t border-outline-hairline bg-surface-white px-5 py-5">
+      <nav aria-label="Mobile" class="flex flex-col gap-3">
+        <a href="../home/Home.html#works" class="font-title text-body-lg text-near-black py-1">Works</a>
+        <a href="../home/Home.html#services" class="font-title text-body-lg text-near-black py-1">Services</a>
+        <a href="About.html" class="font-title text-body-lg text-primary py-1">About</a>
+        <a href="#contact" class="font-title text-body-lg text-near-black py-1">Contact</a>
+        <a href="#contact" class="mt-2 inline-flex items-center justify-between rounded-full bg-primary text-on-primary pl-5 pr-2 py-2.5">
+          <span class="font-label text-label-lg">Start a project</span>
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-white text-near-black">
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ABOUT HERO -->
+    <section class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pt-14 pb-16 lg:pt-20 lg:pb-24">
+      <h1 data-design-text-token="display-hero" class="font-headline text-display-hero-mobile md:text-display-lg lg:text-display-hero text-near-black text-balance mb-10">
+        I design websites<br>then I build them.
+      </h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Mono Block -->
+        <div class="lg:col-span-4 flex flex-col gap-1.5 font-mono text-mono-md text-muted-gray-dark">
+          <p class="text-near-black font-medium">Ankit Naik</p>
+          <p>Web developer and designer</p>
+          <p>B.Tech CSE (AI &amp; ML) student</p>
+          <p>Co-Lead of Cybersecurity Club</p>
+          <p class="pt-3">Working with clients worldwide</p>
+          <p>45 websites in the portfolio</p>
+          <p>7 platforms</p>
+        </div>
+
+        <!-- Right Large Rounded Desk Photo -->
+        <div class="lg:col-span-8">
+          <div class="overflow-hidden rounded-2xl border border-outline-hairline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBOsrZ7KAz0D7cyzJAQgNPrF1pe1WM3r2m60mEq7tDPR65ulzbSJEHPXOnDuz138x6PgCWSP_McNMuhtkGQPcJGy9U-I1L0yIS4P72kCA8gM00UDt5Pjk4aINfvu4YSFh39lD6z0cslhTvgm45rsbJ1K7-iT37qxjKuDkrijUhpT3ol3zpdnfpQLmcVmJzQy8oo3m-FvTLVIovstYiWvdIl5f-e2eSfXtQPojD1hUMjA7Idg" alt="Ankit Naik working at his studio desk" class="w-full h-[360px] lg:h-[440px] object-cover" data-stitch-original-src="a9915d623dce5de0===../../images/about_desk.jpg">
+          </div>
+        </div>
+      </div>
+
+      <!-- Wide Cropped Image Strip Below -->
+      <div class="mt-8 overflow-hidden rounded-2xl border border-outline-hairline h-36 md:h-44">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBOsrZ7KAz0D7cyzJAQgNPrF1pe1WM3r2m60mEq7tDPR65ulzbSJEHPXOnDuz138x6PgCWSP_McNMuhtkGQPcJGy9U-I1L0yIS4P72kCA8gM00UDt5Pjk4aINfvu4YSFh39lD6z0cslhTvgm45rsbJ1K7-iT37qxjKuDkrijUhpT3ol3zpdnfpQLmcVmJzQy8oo3m-FvTLVIovstYiWvdIl5f-e2eSfXtQPojD1hUMjA7Idg" alt="Desk detail view" class="w-full h-full object-cover object-bottom" data-stitch-original-src="a9915d623dce5de0===../../images/about_desk.jpg">
+      </div>
+    </section>
+
+    <!-- 2. ONE PERSON, START TO FINISH -->
+    <section class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-20 lg:pb-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-outline-hairline pt-14">
+        <div class="lg:col-span-5">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-near-black text-balance">
+            One person,<br>start to finish
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <p class="font-body text-body-lg text-near-black font-medium text-pretty">
+            I work with founders, studios, and established brands across the United States, United Kingdom, Europe, and India across time zones.
+          </p>
+          <p class="font-body text-body-md text-muted-gray-dark text-pretty">
+            Every project starts with clear goals, your audience, and your brand voice set down before a single pixel moves. Then I design every layout mobile-first and build it on the platform that suits your team.
+          </p>
+          <p class="font-body text-body-md text-muted-gray-dark text-pretty">
+            After launch I stay on for updates, speed tuning, and security hardening—bringing my Computer Science and Cybersecurity Club leadership mindset to every production deployment.
+          </p>
+
+          <!-- Hairline 3-Column Platform Table -->
+          <div class="mt-4 border-t border-b border-outline-hairline divide-y divide-outline-hairline">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4">
+              <div class="flex items-center justify-between pr-2">
+                <span class="font-body text-body-md text-near-black">Figma</span>
+                <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">14</span>
+              </div>
+              <div class="flex items-center justify-between pr-2">
+                <span class="font-body text-body-md text-near-black">Wix Studio</span>
+                <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">13</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-near-black">Astro</span>
+                <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">6</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4">
+              <div class="flex items-center justify-between pr-2">
+                <span class="font-body text-body-md text-near-black">WordPress</span>
+                <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">5</span>
+              </div>
+              <div class="flex items-center justify-between pr-2">
+                <span class="font-body text-body-md text-near-black">Shopify</span>
+                <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">3</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-near-black">Custom code</span>
+                <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">3</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4">
+              <div class="flex items-center justify-between pr-2">
+                <span class="font-body text-body-md text-near-black">Next.js</span>
+                <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHAT I HOLD TO -->
+    <section class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-20 lg:pb-section-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-t border-outline-hairline pt-10">
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-near-black">What I hold to</h2>
+        <p class="font-body text-body-sm text-muted-gray-dark max-w-xs md:text-right text-balance">
+          Four things every project has to get right before it goes live.
+        </p>
+      </div>
+
+      <div class="divide-y divide-outline-hairline border-t border-b border-outline-hairline">
+        <!-- Row 01 -->
+        <div class="reveal-item py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-2">
+            <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">01 / 04</span>
+          </div>
+          <div class="lg:col-span-7">
+            <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-near-black">
+              Clarity. <span class="text-muted-gray-dark">Every decision brings focus.</span>
+            </h3>
+          </div>
+          <div class="lg:col-span-3">
+            <p class="font-body text-body-sm text-muted-gray-dark">Layouts, words, and motion that point visitors to what they came for.</p>
+          </div>
+        </div>
+
+        <!-- Row 02 -->
+        <div class="reveal-item py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-2">
+            <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">02 / 04</span>
+          </div>
+          <div class="lg:col-span-10">
+            <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-near-black">
+              Precision. <span class="text-muted-gray-dark">From layout to motion.</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- Row 03 -->
+        <div class="reveal-item py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-2">
+            <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">03 / 04</span>
+          </div>
+          <div class="lg:col-span-10">
+            <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-near-black">
+              Purpose. <span class="text-muted-gray-dark">Each choice supports a goal.</span>
+            </h3>
+          </div>
+        </div>
+
+        <!-- Row 04 -->
+        <div class="reveal-item py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+          <div class="lg:col-span-2">
+            <span class="font-mono text-mono-md text-muted-gray-dark tabular-nums">04 / 04</span>
+          </div>
+          <div class="lg:col-span-10">
+            <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-near-black">
+              Performance. <span class="text-muted-gray-dark">Fast, fluid, reliable.</span>
+            </h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BEHIND THE WORK -->
+    <section class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-20 lg:pb-section-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 border-t border-outline-hairline pt-10">
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-near-black">Behind the work</h2>
+        <div class="flex flex-col md:items-end gap-2">
+          <p class="font-body text-body-sm text-muted-gray-dark max-w-xs md:text-right text-balance">Paper first, then the screen, then the people who will use it.</p>
+          <a href="../home/Home.html#works" class="font-label text-label-lg underline underline-offset-4 text-near-black hover:text-primary">See the work</a>
+        </div>
+      </div>
+
+      <!-- 3 Staggered Tall Rounded Photos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <figure class="reveal-item flex flex-col gap-3">
+          <div class="overflow-hidden rounded-2xl border border-outline-hairline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPonY-9sh5WxAN6YIvcqO1P97acKhl3JiowrC1nQf-Yp9EIH3DUl5C2-RDF5XXqoRDY0ZDUaHOIlq9wml7Ud1W3yO5A13Xc18NBSK0WptQj03kr4Ox4CuwRp3m_8NO0SwkJK-UlXyaT3v7Y2dfDIWKZV_ZS7FKGpA6if2GsFXZ24HpQR8ynJbKIXqRpWvcxUUrU1RhxwIqNIIuHH1QBDEG3J93Nbh6fSLZIHAN7nCmuZp2NPdNoYMc" alt="Wireframes on paper before anything moves on screen" class="w-full h-[380px] object-cover" data-stitch-original-src="42a75cfb0dcdaf3e===../../images/about_sketching.jpg">
+          </div>
+          <figcaption class="font-mono text-mono-md text-muted-gray-dark">Wireframes on paper, before anything moves on screen</figcaption>
+        </figure>
+
+        <figure class="reveal-item flex flex-col gap-3 md:mt-12">
+          <div class="overflow-hidden rounded-2xl border border-outline-hairline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBOsrZ7KAz0D7cyzJAQgNPrF1pe1WM3r2m60mEq7tDPR65ulzbSJEHPXOnDuz138x6PgCWSP_McNMuhtkGQPcJGy9U-I1L0yIS4P72kCA8gM00UDt5Pjk4aINfvu4YSFh39lD6z0cslhTvgm45rsbJ1K7-iT37qxjKuDkrijUhpT3ol3zpdnfpQLmcVmJzQy8oo3m-FvTLVIovstYiWvdIl5f-e2eSfXtQPojD1hUMjA7Idg" alt="Every layout of a project side by side" class="w-full h-[380px] object-cover" data-stitch-original-src="a9915d623dce5de0===../../images/about_desk.jpg">
+          </div>
+          <figcaption class="font-mono text-mono-md text-muted-gray-dark">Every layout of a project, side by side</figcaption>
+        </figure>
+
+        <figure class="reveal-item flex flex-col gap-3 md:mt-4">
+          <div class="overflow-hidden rounded-2xl border border-outline-hairline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtPTcojkju1VNZxiurhpt8f-j1Q0rqE6COFvOFURhNkjRsQEAncqXw4vuiLLDtzg3GeslnAg5x-S2G2_JP1zaNwbJfiEGB3wen5CY0j5hgSDH-XICPE7RaccTMP0FZz0vK6bj04Vt0UnoMp28Au51eOsDlbFYl_K7OoKWACaPzmD_5kjlV1MS8MAXGqfV5DkZ_JmL8zLDBpkSa6uEZk6q3GARkYCL8JK2HTuvbg3JzTlRxrmI" alt="Walking a client through the design" class="w-full h-[380px] object-cover" data-stitch-original-src="47908cccc25b029f===../../images/about_review.jpg">
+          </div>
+          <figcaption class="font-mono text-mono-md text-muted-gray-dark">Walking a client through the design</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. FINAL CTA -->
+    <section id="contact" class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-20 lg:pb-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-near-black text-on-dark border border-outline-dark">
+        <div class="lg:col-span-6 p-8 md:p-12 flex flex-col justify-between gap-12">
+          <h2 class="font-headline text-headline-xl-mobile md:text-display-lg text-on-dark text-balance">
+            Tell me about the website <span class="text-vivid-orange">you need.</span>
+          </h2>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-outline-dark">
+            <a href="mailto:ankit.naik@devstudio.in" class="group inline-flex items-center gap-3 rounded-full bg-primary hover:bg-vivid-orange-hover text-on-primary pl-5 pr-2 py-2.5 transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="font-label text-label-lg">Start a project</span>
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-white text-near-black group-hover:translate-x-0.5 transition-transform">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </a>
+            <div class="text-right">
+              <span class="block font-mono text-mono-md text-on-dark">Available for projects from January</span>
+              <span class="block font-mono text-mono-md text-muted-gray">ankit.naik@devstudio.in</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 min-h-[360px] lg:min-h-[480px] overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1MiRPc8diCDZGBuf1Dd0c30lJTRHvPacqSZuZEaCC9jN82DVu2wSOK8Rt-PmhHwCDDcwQ42wXF5mmjLRYv6BY-3hWpbEnZWjBZASFcHrSNTHCsHC8itfwCGzp76udZxvAAjMe14v3TECBYB_VbOrZzhUhoIUkW5W8IAaaq1y2i8eGdAPZf657l9GKHsH8SRrbaswmuTI0eN_sHCGt5pUDddavAo3vk3ehss9C5B1eleoAHJvT5kMn" alt="Portrait of Ankit Naik" class="w-full h-full object-cover object-top" data-stitch-original-src="84364ca2b3973596===../../images/portrait_studio.jpg">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Black Footer (Identical to Home) -->
+  <footer class="w-full bg-near-black text-on-dark pt-16 pb-8 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-outline-dark">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <a href="mailto:ankit.naik@devstudio.in" class="inline-flex items-center gap-3 font-headline text-headline-md md:text-headline-lg text-on-dark hover:text-vivid-orange transition-colors break-all">
+            <span>ankit.naik@devstudio.in</span>
+            <span class="w-3 h-3 rounded-full bg-vivid-orange shrink-0" aria-hidden="true"></span>
+          </a>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-status-green" aria-hidden="true"></span>
+            <span class="font-mono text-mono-md text-muted-gray">Available for projects from January · Working with clients worldwide</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-3 gap-6">
+          <div>
+            <p class="font-mono text-mono-md text-muted-gray mb-3">Pages</p>
+            <ul class="flex flex-col gap-2 font-body text-body-md">
+              <li><a href="../home/Home.html" class="hover:text-vivid-orange transition-colors">Home</a></li>
+              <li><a href="../home/Home.html#works" class="hover:text-vivid-orange transition-colors">Works</a></li>
+              <li><a href="About.html" class="hover:text-vivid-orange transition-colors">About</a></li>
+              <li><a href="#contact" class="hover:text-vivid-orange transition-colors">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-mono text-mono-md text-muted-gray mb-3">Services</p>
+            <ul class="flex flex-col gap-2 font-body text-body-md">
+              <li><a href="../home/Home.html#services" class="hover:text-vivid-orange transition-colors">Web design</a></li>
+              <li><a href="../home/Home.html#services" class="hover:text-vivid-orange transition-colors">Development</a></li>
+              <li><a href="../home/Home.html#services" class="hover:text-vivid-orange transition-colors">UI/UX</a></li>
+              <li><a href="../home/Home.html#services" class="hover:text-vivid-orange transition-colors">E-commerce</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-mono text-mono-md text-muted-gray mb-3">Social</p>
+            <ul class="flex flex-col gap-2 font-body text-body-md">
+              <li><a href="#contact" class="hover:text-vivid-orange transition-colors">GitHub</a></li>
+              <li><a href="#contact" class="hover:text-vivid-orange transition-colors">LinkedIn</a></li>
+              <li><a href="#contact" class="hover:text-vivid-orange transition-colors">X / Twitter</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width White Wordmark -->
+      <div class="pt-8 pb-4 select-none overflow-hidden text-center">
+        <span class="footer-wordmark font-headline font-bold text-on-dark tracking-tighter block">Ankit</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-outline-dark font-mono text-mono-md text-muted-gray">
+        <span>© 2026 Ankit Naik. All rights reserved.</span>
+        <span>B.Tech CSE (AI &amp; ML) · Co-Lead, Cybersecurity Club</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var servicesBtn = document.getElementById('services-menu-btn');
+      var megaMenu = document.getElementById('services-mega-menu');
+      var chevron = document.getElementById('services-chevron');
+      if (servicesBtn && megaMenu) {
+        servicesBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = megaMenu.hasAttribute('hidden');
+          if (isHidden) {
+            megaMenu.removeAttribute('hidden');
+            servicesBtn.setAttribute('aria-expanded', 'true');
+            if (chevron) chevron.style.transform = 'rotate(180deg)';
+          } else {
+            megaMenu.setAttribute('hidden', '');
+            servicesBtn.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (!megaMenu.contains(e.target) && e.target !== servicesBtn) {
+            megaMenu.setAttribute('hidden', '');
+            servicesBtn.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var revealItems = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

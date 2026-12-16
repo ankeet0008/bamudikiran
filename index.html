@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ankit Naik — Web Developer &amp; Designer</title>
+    <meta name="description" content="Portfolio of Ankit Naik — Web Developer & Designer, B.Tech CSE (AI & ML) student, and Co-Lead of the Cybersecurity Club." />
+    <meta property="og:title" content="Ankit Naik — Web Developer & Designer" />
+    <meta property="og:description" content="Portfolio of Ankit Naik — Web Developer & Designer, B.Tech CSE (AI & ML) student, and Co-Lead of the Cybersecurity Club." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-warm-off-white text-on-surface font-body antialiased selection:bg-vivid-orange selection:text-on-primary overflow-x-clip">
+    <!-- Initial Page Preloader (slides up via GSAP on first load) -->
+    <div
+      id="app-preloader"
+      data-anim="preloader"
+      aria-hidden="true"
+      class="fixed inset-0 z-[100] bg-vivid-orange text-on-primary flex flex-col justify-between px-6 py-8 md:px-14 md:py-12 pointer-events-auto select-none"
+    >
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-title-lg font-bold tracking-tight">Ankit Naik</span>
+        <span class="font-mono text-mono-md opacity-90">Web Developer &amp; Designer</span>
+      </div>
+      <div class="flex items-end justify-between">
+        <span class="font-mono text-mono-md opacity-90">Loading portfolio</span>
+        <span
+          data-anim="preloader-count"
+          class="font-mono text-[48px] md:text-[84px] leading-none tracking-tight tabular-nums font-medium"
+        >
+          0
+        </span>
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- GSAP 3 + ScrollTrigger + SplitText + Lenis CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
