@@ -53,14 +53,26 @@ export const Header: React.FC<HeaderProps> = ({
 
   const isWorksActive = currentRoute.view === 'case-study';
   const isAboutActive = currentRoute.view === 'about';
+  const isHome = currentRoute.view === 'home';
 
   return (
     <header
       data-anim="navbar"
+      data-nav-home={isHome ? 'true' : undefined}
       data-menu-open={servicesOpen || mobileOpen ? 'true' : 'false'}
-      className="sticky top-0 z-50 w-full bg-warm-off-white/95 backdrop-blur-sm border-b border-outline-hairline"
+      className={
+        isHome
+          ? 'home-floating-nav fixed inset-x-0 top-0 z-50 w-full'
+          : 'sticky top-0 z-50 w-full bg-warm-off-white/95 backdrop-blur-sm border-b border-outline-hairline'
+      }
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop py-3.5 flex items-center justify-between gap-4">
+      <div
+        className={`mx-auto flex items-center justify-between gap-4 ${
+          isHome
+            ? 'home-floating-nav-inner max-w-[1000px] px-5 py-3'
+            : 'max-w-[1440px] px-5 md:px-10 lg:px-page-x-desktop py-3.5'
+        }`}
+      >
         {/* Left: Wordmark + Availability */}
         <div className="flex items-center gap-6">
           <button
@@ -69,11 +81,15 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onNavigateHome()}
             className="font-headline text-title-lg font-bold tracking-tight text-near-black shrink-0 whitespace-nowrap cursor-pointer hover:text-primary transition-colors"
           >
-            Ankit
+            {isHome ? 'Ankit' : 'Dibya'}
           </button>
           <div
             data-anim="nav-item"
-            className="hidden xl:flex flex-col border-l border-outline-hairline pl-5"
+            className={
+              isHome
+                ? 'hidden'
+                : 'hidden xl:flex flex-col border-l border-outline-hairline pl-5'
+            }
           >
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-status-green shrink-0" aria-hidden="true" />

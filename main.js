@@ -139,8 +139,8 @@ export function initPreloader(onRevealComplete) {
 
 /**
  * 2. NAVBAR ANIMATIONS
- * - Intro: slides down from y: -40 with opacity 0, staggered per item (0.08s)
- * - Scroll direction: hides on scroll down, shows on scroll up
+ * - Home: reveals the fixed navbar when the statement section reaches 80px from the top
+ * - Inner pages: hides on scroll down and shows on scroll up
  * - Services mega-menu: hover reveal with staggered rows, reverse on leave
  * - Nav links: underline scales from scaleX 0 to 1 on hover
  */
@@ -150,8 +150,9 @@ export function initNav(playIntro = true, bag = createListenerBag()) {
   const navbar = document.querySelector('[data-anim="navbar"]');
   if (!navbar) return;
 
+  const isHome = navbar.getAttribute('data-nav-home') === 'true';
   const navItems = navbar.querySelectorAll('[data-anim~="nav-item"]');
-  if (playIntro && navItems.length) {
+  if (playIntro && !isHome && navItems.length) {
     gsap.from(navItems, {
       y: -40,
       opacity: 0,
@@ -162,31 +163,74 @@ export function initNav(playIntro = true, bag = createListenerBag()) {
     });
   }
 
-  // Hide on scroll down, show on scroll up
-  let isHidden = false;
-  ScrollTrigger.create({
-    start: 0,
-    end: 'max',
-    onUpdate: (self) => {
-      const menuOpen = navbar.getAttribute('data-menu-open') === 'true';
-      const scrollY = self.scroll();
-      if (menuOpen || scrollY < 90) {
-        if (isHidden) {
+  if (isHome) {
+    const statement = document.querySelector('[data-anim="statement-section"]');
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.5;
+    gsap.set(navbar, { yPercent: -120, autoAlpha: 0, pointerEvents: 'none' });
+
+    if (statement) {
+      ScrollTrigger.create({
+        trigger: statement,
+        start: 'top 80px',
+        onEnter: () => {
+          gsap.to(navbar, {
+            yPercent: 0,
+            autoAlpha: 1,
+            pointerEvents: 'auto',
+            duration,
+            ease: 'power3.out',
+            overwrite: true,
+          });
+        },
+        onEnterBack: () => {
+          gsap.to(navbar, {
+            yPercent: 0,
+            autoAlpha: 1,
+            pointerEvents: 'auto',
+            duration,
+            ease: 'power3.out',
+            overwrite: true,
+          });
+        },
+        onLeaveBack: () => {
+          gsap.to(navbar, {
+            yPercent: -120,
+            autoAlpha: 0,
+            pointerEvents: 'none',
+            duration,
+            ease: 'power3.out',
+            overwrite: true,
+          });
+        },
+      });
+    }
+  } else {
+    // Hide on scroll down, show on scroll up on inner pages.
+    let isHidden = false;
+    ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        const menuOpen = navbar.getAttribute('data-menu-open') === 'true';
+        const scrollY = self.scroll();
+        if (menuOpen || scrollY < 90) {
+          if (isHidden) {
+            isHidden = false;
+            gsap.to(navbar, { yPercent: 0, duration: 0.35, ease: 'power3.out' });
+          }
+          return;
+        }
+
+        if (self.direction === 1 && !isHidden) {
+          isHidden = true;
+          gsap.to(navbar, { yPercent: -105, duration: 0.35, ease: 'power3.out' });
+        } else if (self.direction === -1 && isHidden) {
           isHidden = false;
           gsap.to(navbar, { yPercent: 0, duration: 0.35, ease: 'power3.out' });
         }
-        return;
-      }
-
-      if (self.direction === 1 && !isHidden) {
-        isHidden = true;
-        gsap.to(navbar, { yPercent: -105, duration: 0.35, ease: 'power3.out' });
-      } else if (self.direction === -1 && isHidden) {
-        isHidden = false;
-        gsap.to(navbar, { yPercent: 0, duration: 0.35, ease: 'power3.out' });
-      }
-    },
-  });
+      },
+    });
+  }
 
   // Nav link underline draw-in on hover
   const navLinks = navbar.querySelectorAll('[data-anim="nav-link"]');
@@ -247,8 +291,7 @@ export function initNav(playIntro = true, bag = createListenerBag()) {
 
 /**
  * 3. HERO INTRO TIMELINES (Home & About)
- * - Home: giant name chars rise (SplitText chars, yPercent 110 -> 0, 0.06s stagger, expo.out),
- *   portrait scales 1.15 -> 1 and fades in, floating intro card fades/slides from right after 0.6s.
+ * - Home: wordmark, portrait reveal, and info card animate together after the stage scales in.
  * - About: headline splits into masked lines and slides up, then mono info & photo fade up.
  */
 export function initHero(isMobile = false) {
@@ -256,11 +299,116 @@ export function initHero(isMobile = false) {
   const SplitText = window.SplitText;
 
   // Home Hero
+  const homeHero = document.querySelector('[data-anim="home-hero"]');
   const wordmark = document.querySelector('[data-anim="hero-wordmark"]');
   const portrait = document.querySelector('[data-anim="hero-portrait"]');
   const heroCard = document.querySelector('[data-anim="hero-card"]');
 
-  if (wordmark) {
+  if (homeHero) {
+    const intro = gsap.timeline();
+    const introStart = 0.12;
+    intro.fromTo(
+      homeHero,
+      { scale: 0.96 },
+      { scale: 1, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }
+    );
+
+    const identity = homeHero.querySelector('[data-anim~="hero-identity"]');
+    if (identity) {
+      intro.from(identity, {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      }, introStart);
+    }
+
+    if (wordmark) {
+      const splitWordmark = new SplitText(wordmark, { type: 'chars' });
+      intro.from(splitWordmark.chars, {
+        yPercent: 110,
+        duration: isMobile ? 0.8 : 1.05,
+        stagger: 0.06,
+        ease: 'expo.out',
+        clearProps: 'transform',
+      }, introStart);
+    }
+
+    if (portrait) {
+      intro.fromTo(
+        portrait,
+        { y: () => portrait.offsetHeight },
+        {
+          y: 0,
+          duration: isMobile ? 0.95 : 1.1,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+        introStart
+      );
+    }
+
+    if (heroCard) {
+      intro.from(heroCard, {
+        x: isMobile ? 0 : 60,
+        y: isMobile ? 24 : 0,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      }, introStart);
+
+      const cardItems = heroCard.querySelectorAll('[data-anim="hero-intro-item"]');
+      if (cardItems.length) {
+        intro.from(cardItems, {
+          y: 16,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }, introStart + 0.42);
+      }
+    }
+
+    const bottomItems = homeHero.querySelectorAll('.home-hero-actions [data-anim="hero-intro-item"]');
+    if (bottomItems.length) {
+      intro.from(bottomItems, {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      }, introStart + 0.42);
+    }
+
+    if (portrait) {
+      gsap.to(portrait, {
+        yPercent: -10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: homeHero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+    }
+    if (wordmark) {
+      gsap.to(wordmark, {
+        yPercent: 6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: homeHero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+    }
+  } else if (wordmark) {
     const splitWordmark = new SplitText(wordmark, { type: 'chars' });
     gsap.from(splitWordmark.chars, {
       yPercent: 110,
@@ -271,7 +419,7 @@ export function initHero(isMobile = false) {
     });
   }
 
-  if (portrait) {
+  if (!homeHero && portrait) {
     gsap.fromTo(
       portrait,
       { scale: 1.15, opacity: 0 },
@@ -285,7 +433,7 @@ export function initHero(isMobile = false) {
     );
   }
 
-  if (heroCard) {
+  if (!homeHero && heroCard) {
     gsap.from(heroCard, {
       x: isMobile ? 0 : 36,
       y: isMobile ? 24 : 0,
@@ -347,6 +495,27 @@ export function initHero(isMobile = false) {
 export function initButtons(isDesktop = true, bag = createListenerBag()) {
   if (!isDesktop) return;
   const gsap = window.gsap;
+  const heroAvatarStack = document.querySelector('[data-anim="hero-avatars"]');
+  if (heroAvatarStack) {
+    const avatars = heroAvatarStack.querySelectorAll('.home-hero-stack-avatar, .home-hero-stack-count');
+    bag.add(heroAvatarStack, 'mouseenter', () => {
+      gsap.to(avatars, {
+        y: -6,
+        duration: 0.3,
+        stagger: 0.05,
+        ease: 'power3.out',
+      });
+    });
+    bag.add(heroAvatarStack, 'mouseleave', () => {
+      gsap.to(avatars, {
+        y: 0,
+        duration: 0.3,
+        stagger: 0.05,
+        ease: 'power3.out',
+      });
+    });
+  }
+
   const buttons = document.querySelectorAll('[data-anim~="pill-btn"]');
 
   buttons.forEach((btn) => {
@@ -431,22 +600,44 @@ export function initScrollText() {
     delete el.dataset.boundByHeading;
   });
 
-  // Statement scrub word reveal
-  const scrubEl = document.querySelector('[data-anim="scrub-text"]');
-  if (scrubEl) {
-    const splitWords = new SplitText(scrubEl, { type: 'words' });
-    gsap.set(splitWords.words, { color: '#9A9A96' });
-    gsap.to(splitWords.words, {
+  // Statement word reveal and background pattern parallax
+  const statement = document.querySelector('[data-anim="statement-section"]');
+  const statementLines = Array.from(document.querySelectorAll('[data-anim="statement-line"]'));
+  if (statement && statementLines.length) {
+    const statementWords = [];
+    statementLines.forEach((line, index) => {
+      const split = new SplitText(line, { type: 'words' });
+      gsap.set(split.words, {
+        color: index === 2 ? '#8C867F' : 'rgba(255,255,255,0.85)',
+      });
+      statementWords.push(...split.words);
+    });
+
+    gsap.to(statementWords, {
       color: '#0E0E0E',
       stagger: 0.1,
       ease: 'none',
       scrollTrigger: {
-        trigger: scrubEl,
-        start: 'top 80%',
-        end: 'bottom 40%',
-        scrub: true,
+        trigger: statement,
+        start: 'top top',
+        end: () => `+=${statement.offsetHeight}`,
+        scrub: 1,
       },
     });
+
+    const pattern = statement.querySelector('[data-anim="statement-pattern"]');
+    if (pattern) {
+      gsap.to(pattern, {
+        y: -40,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: statement,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+    }
   }
 
   // "What I hold to" rows on About page
@@ -595,23 +786,37 @@ function initToolsAndMarquee() {
     });
   }
 
-  // Three text columns
+  // Three text columns and their drawing rules
   const cols = document.querySelectorAll('[data-anim="text-col"]');
-  if (cols.length) {
+  const columns = document.querySelector('[data-anim="text-columns"]');
+  const topLine = document.querySelector('[data-anim="columns-topline"]');
+  const columnRules = document.querySelectorAll('[data-anim="column-rule"]');
+  if (cols.length && columns && topLine) {
     gsap.set(cols, { y: 24, opacity: 0 });
-    ScrollTrigger.batch(cols, {
-      start: 'top 86%',
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
+    gsap.set(topLine, { scaleX: 0 });
+    gsap.set(columnRules, { scaleY: 0 });
+    const columnsTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: columns,
+        start: 'top 86%',
+        once: true,
+      },
+    });
+    columnsTl
+      .to(topLine, { scaleX: 1, duration: 0.8, ease: 'power3.out' })
+      .to(columnRules, { scaleY: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, 0.12)
+      .to(
+        cols,
+        {
           y: 0,
           opacity: 1,
           duration: 0.85,
           stagger: 0.15,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
-        }),
-    });
+        },
+        0.22
+      );
   }
 
   // Decorative orange pattern divider bands (continuous loop + scroll scrub)
@@ -644,33 +849,41 @@ function initToolsAndMarquee() {
       }
     );
   });
+
+  const workDivider = document.querySelector('[data-anim="work-divider"]');
+  const workDividerTrack = workDivider?.querySelector('[data-anim="work-divider-track"]');
+  if (workDivider && workDividerTrack) {
+    gsap.to(workDividerTrack, {
+      xPercent: -50,
+      duration: 30,
+      repeat: -1,
+      ease: 'none',
+    });
+  }
 }
 
 /**
  * 7. SELECTED WORK (7 split cards)
  * - Left items stagger fade-up
- * - Right image clip-path wipe + inner scale 1.2 -> 1 + parallax yPercent -8 -> 8
- * - Desktop sticky stacking effect with scale 0.95 & brightness 0.8 on previous card
+ * - Right image clip-path wipe + inner scale 1.2 -> 1 + parallax yPercent -6 -> 6
+ * - Gentle sticky stacking scale; cards stay bright while overlapping
  * - Big metric number count-up
- * - Hover: image scales 1.05 slowly (0.8s) and pill arrow slides right
+ * - Hover: image scales gently and a local case-study label follows the pointer
  */
 export function initWorkCards(isDesktop = true, bag = createListenerBag()) {
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
-  const stackEl = document.querySelector('[data-anim="work-stack"]');
   const cards = Array.from(document.querySelectorAll('[data-anim="work-card"]'));
   if (!cards.length) return;
-
-  const lastCard = cards[cards.length - 1];
 
   cards.forEach((card, idx) => {
     const leftItems = card.querySelectorAll('[data-anim="work-item"]');
     const media = card.querySelector('[data-anim="work-media"]');
     const img = card.querySelector('[data-anim="work-img"]');
     const numberEl = card.querySelector('[data-anim="work-number"]');
-    const btnArrow = card.querySelector('[data-anim~="work-btn"] [data-anim="pill-arrow"]');
+    const viewCursor = media?.querySelector('[data-anim="work-cursor"]');
 
-    if (isDesktop && cards.length > 1) {
+    if (cards.length > 1) {
       gsap.set(card, { zIndex: idx + 1 });
     }
 
@@ -678,7 +891,7 @@ export function initWorkCards(isDesktop = true, bag = createListenerBag()) {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: card,
-        start: 'top 84%',
+        start: 'top 85%',
         once: true,
       },
     });
@@ -698,7 +911,7 @@ export function initWorkCards(isDesktop = true, bag = createListenerBag()) {
       tl.fromTo(
         media,
         { clipPath: 'inset(0 0 100% 0)' },
-        { clipPath: 'inset(0 0 0% 0)', duration: 1.0, ease: 'power4.inOut' },
+        { clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'expo.out' },
         0.05
       );
     }
@@ -714,9 +927,9 @@ export function initWorkCards(isDesktop = true, bag = createListenerBag()) {
       // Subtle parallax inside overflow-hidden frame
       gsap.fromTo(
         img,
-        { yPercent: -8 },
+        { yPercent: -6 },
         {
-          yPercent: 8,
+          yPercent: 6,
           ease: 'none',
           scrollTrigger: {
             trigger: card,
@@ -733,6 +946,7 @@ export function initWorkCards(isDesktop = true, bag = createListenerBag()) {
       const rawTarget = numberEl.getAttribute('data-target') || numberEl.textContent || '0';
       const numericTarget = parseInt(rawTarget, 10);
       if (!Number.isNaN(numericTarget)) {
+        numberEl.textContent = '0';
         const countObj = { val: 0 };
         tl.to(
           countObj,
@@ -750,48 +964,51 @@ export function initWorkCards(isDesktop = true, bag = createListenerBag()) {
       }
     }
 
-    // Desktop sticky stacking effect: pin each card except the last until the last card locks in
-    if (isDesktop && stackEl && cards.length > 1 && idx < cards.length - 1) {
+    // Let CSS sticky position cards; animate each covered card as the next card arrives.
+    if (cards.length > 1 && idx < cards.length - 1) {
       const nextCard = cards[idx + 1];
-      ScrollTrigger.create({
-        trigger: card,
-        start: 'top 92px',
-        endTrigger: lastCard,
-        end: 'top 92px',
-        pin: true,
-        pinSpacing: false,
-      });
-
       gsap.to(card, {
-        scale: 0.95,
-        filter: 'brightness(0.8)',
+        scale: 0.98,
         ease: 'none',
         scrollTrigger: {
           trigger: nextCard,
           start: 'top 80%',
-          end: 'top 92px',
+          end: isDesktop ? 'top 72px' : 'top 64px',
           scrub: true,
         },
       });
     }
 
-    // Hover scale & arrow slide
-    if (isDesktop) {
-      bag.add(card, 'mouseenter', () => {
+    // Hover the image panel only; its local label follows the pointer.
+    if (isDesktop && media) {
+      const cursorXTo = viewCursor
+        ? gsap.quickTo(viewCursor, 'x', { duration: 0.35, ease: 'power3.out' })
+        : null;
+      const cursorYTo = viewCursor
+        ? gsap.quickTo(viewCursor, 'y', { duration: 0.35, ease: 'power3.out' })
+        : null;
+
+      bag.add(media, 'mouseenter', () => {
         if (img) {
-          gsap.to(img, { scale: 1.05, duration: 0.8, ease: 'power3.out' });
+          gsap.to(img, { scale: 1.04, duration: 0.8, ease: 'power3.out' });
         }
-        if (btnArrow) {
-          gsap.to(btnArrow, { x: 4, duration: 0.35, ease: 'power3.out' });
+        if (viewCursor) {
+          gsap.to(viewCursor, { scale: 1, opacity: 1, duration: 0.25, ease: 'power3.out' });
         }
       });
 
-      bag.add(card, 'mouseleave', () => {
+      bag.add(media, 'mousemove', (event) => {
+        const bounds = media.getBoundingClientRect();
+        cursorXTo?.(event.clientX - bounds.left);
+        cursorYTo?.(event.clientY - bounds.top);
+      });
+
+      bag.add(media, 'mouseleave', () => {
         if (img) {
           gsap.to(img, { scale: 1, duration: 0.8, ease: 'power3.out' });
         }
-        if (btnArrow) {
-          gsap.to(btnArrow, { x: 0, duration: 0.35, ease: 'power3.out' });
+        if (viewCursor) {
+          gsap.to(viewCursor, { scale: 0, opacity: 0, duration: 0.2, ease: 'power3.out' });
         }
       });
     }
@@ -799,102 +1016,225 @@ export function initWorkCards(isDesktop = true, bag = createListenerBag()) {
 }
 
 /**
- * 8. FIVE THINGS I DO WELL (hover list)
- * - Purple preview card follows cursor via quickTo (0.4s), scales 0.8 -> 1 on row hover
- * - Hovered row title shifts x +20px, other rows dim to 0.35, index turns orange
- * - Rows stagger in on scroll via ScrollTrigger.batch()
+ * 8. FIVE THINGS I DO WELL
+ * - Service rows control a sticky showcase with a five-second auto-advance
+ * - Preview transitions and its progress line follow the active service
  */
 export function initHoverList(isDesktop = true, bag = createListenerBag()) {
   const gsap = window.gsap;
-  const ScrollTrigger = window.ScrollTrigger;
-  const listWrap = document.querySelector('[data-anim="hover-list"]');
-  if (!listWrap) return;
+  const section = document.querySelector('#services');
+  const layout = section?.querySelector('[data-anim="hover-list"]');
+  const list = section?.querySelector('[data-anim="service-list"]');
+  const preview = section?.querySelector('[data-anim="service-preview"]');
+  if (!section || !layout || !list || !preview) return;
 
-  const rows = Array.from(listWrap.querySelectorAll('[data-anim="hover-row"]'));
-  const preview = listWrap.querySelector('[data-anim="hover-preview"]');
-  const previewTitle = preview?.querySelector('[data-anim="hover-preview-title"]');
-  const previewTag = preview?.querySelector('[data-anim="hover-preview-tag"]');
+  const rows = Array.from(list.querySelectorAll('[data-anim="hover-row"]'));
+  const heading = section.querySelector('[data-anim="service-heading"]');
+  const listLine = section.querySelector('[data-anim="service-list-line"]');
+  const previewBody = preview.querySelector('[data-anim="service-preview-body"]');
+  const counter = preview.querySelector('[data-anim="service-current-count"]');
+  const progress = preview.querySelector('[data-anim="service-progress"]');
+  const siteScroll = preview.querySelector('[data-anim="service-site-scroll"]');
+  const allServicesLink = section.querySelector('[data-anim="service-all-link"]');
+  const hasHover = isDesktop && window.matchMedia(
+    '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
+  ).matches;
+  let activeIndex = Number(preview.getAttribute('data-service-index') || 0);
+  let paused = false;
+  let autoplayTween = null;
+  let changeTimeline = null;
 
-  if (rows.length) {
-    gsap.set(rows, { y: 24, opacity: 0 });
-    ScrollTrigger.batch(rows, {
-      start: 'top 88%',
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        }),
-    });
-  }
-
-  if (!isDesktop) return;
-
-  if (preview) {
-    gsap.set(preview, { opacity: 0, scale: 0.8 });
-    const xTo = gsap.quickTo(preview, 'x', { duration: 0.4, ease: 'power3.out' });
-    const yTo = gsap.quickTo(preview, 'y', { duration: 0.4, ease: 'power3.out' });
-
-    bag.add(listWrap, 'mousemove', (e) => {
-      const rect = listWrap.getBoundingClientRect();
-      const targetX = e.clientX - rect.left + 24;
-      const targetY = e.clientY - rect.top - 120;
-      const clampedX = Math.max(0, Math.min(rect.width - 310, targetX));
-      const clampedY = Math.max(-20, Math.min(rect.height - 220, targetY));
-      xTo(clampedX);
-      yTo(clampedY);
-    });
-  }
-
-  rows.forEach((row) => {
-    const title = row.querySelector('[data-anim="hover-title"]');
-    const indexEl = row.querySelector('[data-anim="hover-index"]');
-
-    bag.add(row, 'mouseenter', () => {
-      if (preview) {
-        if (previewTitle) previewTitle.textContent = row.getAttribute('data-service-title') || '';
-        if (previewTag) previewTag.textContent = row.getAttribute('data-service-tag') || '';
-        gsap.to(preview, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' });
+  const animateIncomingPreview = () => {
+    window.requestAnimationFrame(() => {
+      if (previewBody) {
+        gsap.fromTo(
+          previewBody,
+          { yPercent: 8, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: 'power3.inOut',
+            clearProps: 'transform',
+          }
+        );
       }
-
-      if (title) {
-        gsap.to(title, { x: 20, duration: 0.35, ease: 'power3.out' });
-      }
-      if (indexEl) {
-        gsap.to(indexEl, { color: '#FF4F1F', duration: 0.3 });
-      }
-
-      rows.forEach((other) => {
-        if (other !== row) {
-          gsap.to(other, { opacity: 0.35, duration: 0.3, ease: 'power3.out' });
-        } else {
-          gsap.to(other, { opacity: 1, duration: 0.3, ease: 'power3.out' });
-        }
-      });
-    });
-
-    bag.add(row, 'mouseleave', () => {
-      if (title) {
-        gsap.to(title, { x: 0, duration: 0.35, ease: 'power3.out' });
-      }
-      if (indexEl) {
-        gsap.to(indexEl, { color: '#6E6E6A', duration: 0.3 });
+      if (counter) {
+        gsap.fromTo(
+          counter,
+          { yPercent: 100, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform' }
+        );
       }
     });
-  });
+  };
 
-  bag.add(listWrap, 'mouseleave', () => {
-    if (preview) {
-      gsap.to(preview, { opacity: 0, scale: 0.8, duration: 0.3, ease: 'power3.out' });
+  const startAutoplay = () => {
+    if (paused || !progress || rows.length < 2) return;
+    if (autoplayTween?.isActive()) return;
+    autoplayTween?.kill();
+    gsap.set(progress, { scaleX: 0, transformOrigin: 'left center' });
+    autoplayTween = gsap.to(progress, {
+      scaleX: 1,
+      duration: 5,
+      ease: 'none',
+      onComplete: () => changeService((activeIndex + 1) % rows.length, true),
+    });
+  };
+
+  const commitService = (index, resumeAutoplay) => {
+    activeIndex = index;
+    preview.setAttribute('data-service-index', String(index));
+    window.dispatchEvent(new CustomEvent('home-service-change', { detail: index }));
+    animateIncomingPreview();
+    if (resumeAutoplay && !paused) startAutoplay();
+  };
+
+  const changeService = (index, resumeAutoplay = false) => {
+    if (index < 0 || index >= rows.length || index === activeIndex) {
+      if (resumeAutoplay) startAutoplay();
+      return;
     }
-    rows.forEach((row) => {
-      gsap.to(row, { opacity: 1, duration: 0.3, ease: 'power3.out' });
+
+    changeTimeline?.kill();
+    if (!previewBody && !counter) {
+      commitService(index, resumeAutoplay);
+      return;
+    }
+
+    changeTimeline = gsap.timeline({
+      onComplete: () => {
+        changeTimeline = null;
+        commitService(index, resumeAutoplay);
+      },
     });
-  });
+    if (previewBody) {
+      changeTimeline.to(
+        previewBody,
+        { yPercent: -8, opacity: 0, duration: 0.25, ease: 'power3.in' },
+        0
+      );
+    }
+    if (counter) {
+      changeTimeline.to(counter, { yPercent: -100, opacity: 0, duration: 0.2, ease: 'power2.in' }, 0);
+    }
+  };
+
+  const setHoveredRow = (row) => {
+    const index = Number(row.getAttribute('data-service-index'));
+    if (!Number.isInteger(index)) return;
+    paused = true;
+    autoplayTween?.pause();
+    changeService(index);
+
+    rows.forEach((other, otherIndex) => {
+      const title = other.querySelector('[data-anim="hover-title"]');
+      const indexEl = other.querySelector('[data-anim="hover-index"]');
+      const isActive = otherIndex === index;
+      other.classList.toggle('is-active', isActive);
+      gsap.to(other, { opacity: isActive ? 1 : 0.3, duration: 0.3, ease: 'power3.out' });
+      if (title) gsap.to(title, { x: isActive ? 18 : 0, duration: 0.4, ease: 'power3.out' });
+      if (indexEl) gsap.to(indexEl, { color: isActive ? '#FF4F1F' : '#B8B5AF', duration: 0.3 });
+    });
+  };
+
+  const resetHoveredRows = () => {
+    paused = false;
+    rows.forEach((row) => {
+      row.classList.remove('is-active');
+      const title = row.querySelector('[data-anim="hover-title"]');
+      const indexEl = row.querySelector('[data-anim="hover-index"]');
+      gsap.to(row, { opacity: 1, duration: 0.3, ease: 'power3.out' });
+      if (title) gsap.to(title, { x: 0, duration: 0.4, ease: 'power3.out' });
+      if (indexEl) gsap.to(indexEl, { color: '#B8B5AF', duration: 0.3 });
+    });
+    startAutoplay();
+  };
+
+  const indexes = rows.map((row) => row.querySelector('[data-anim="hover-index"]')).filter(Boolean);
+  const titles = rows.map((row) => row.querySelector('[data-anim="hover-title"]')).filter(Boolean);
+  const descriptions = rows
+    .map((row) => row.querySelector('[data-anim="service-description"]'))
+    .filter(Boolean);
+
+  if (heading && listLine) {
+    gsap.set(heading, { yPercent: 100 });
+    gsap.set(listLine, { scaleX: 0 });
+    gsap.set(indexes, { opacity: 0 });
+    gsap.set(titles, { yPercent: 100 });
+    gsap.set(descriptions, { y: 16, opacity: 0 });
+    gsap.set(preview, { scale: 0.95, opacity: 0 });
+
+    const entrance = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 80%',
+        once: true,
+      },
+    });
+    entrance
+      .to(heading, { yPercent: 0, duration: 0.9, ease: 'power4.out', clearProps: 'transform' }, 0)
+      .to(listLine, { scaleX: 1, duration: 1, ease: 'expo.out' }, 0)
+      .to(preview, { scale: 1, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.15);
+
+    rows.forEach((row, index) => {
+      const offset = 0.18 + index * 0.1;
+      const indexEl = row.querySelector('[data-anim="hover-index"]');
+      const title = row.querySelector('[data-anim="hover-title"]');
+      const description = row.querySelector('[data-anim="service-description"]');
+      if (indexEl) entrance.to(indexEl, { opacity: 1, duration: 0.45, ease: 'power2.out' }, offset);
+      if (title) {
+        entrance.to(
+          title,
+          { yPercent: 0, duration: 0.9, ease: 'power4.out', clearProps: 'transform' },
+          offset
+        );
+      }
+      if (description) {
+        entrance.to(
+          description,
+          { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity' },
+          offset + 0.2
+        );
+      }
+    });
+  }
+
+  if (siteScroll) {
+    gsap.to(siteScroll, {
+      yPercent: -60,
+      duration: 8,
+      repeat: -1,
+      ease: 'none',
+    });
+  }
+
+  if (hasHover) {
+    rows.forEach((row) => bag.add(row, 'mouseenter', () => setHoveredRow(row)));
+    bag.add(list, 'mouseleave', resetHoveredRows);
+    bag.add(list, 'focusin', (event) => {
+      const row = event.target instanceof Element ? event.target.closest('[data-anim="hover-row"]') : null;
+      if (row) setHoveredRow(row);
+    });
+    bag.add(list, 'focusout', (event) => {
+      if (!list.contains(event.relatedTarget)) resetHoveredRows();
+    });
+  }
+
+  if (allServicesLink && hasHover) {
+    const xTo = gsap.quickTo(allServicesLink, 'x', { duration: 0.35, ease: 'power3.out' });
+    const yTo = gsap.quickTo(allServicesLink, 'y', { duration: 0.35, ease: 'power3.out' });
+    bag.add(allServicesLink, 'mousemove', (event) => {
+      const rect = allServicesLink.getBoundingClientRect();
+      xTo(Math.max(-10, Math.min(10, (event.clientX - (rect.left + rect.width / 2)) * 0.25)));
+      yTo(Math.max(-10, Math.min(10, (event.clientY - (rect.top + rect.height / 2)) * 0.25)));
+    });
+    bag.add(allServicesLink, 'mouseleave', () => {
+      gsap.to(allServicesLink, { x: 0, y: 0, duration: 0.4, ease: 'power3.out' });
+    });
+  }
+
+  startAutoplay();
 }
 
 /**
@@ -1430,6 +1770,10 @@ export function initPortfolioMotion() {
     const cursor = document.querySelector('[data-anim="cursor"]');
     if (cursor) cursor.remove();
 
+    const navbar = document.querySelector('[data-anim="navbar"]');
+    if (navbar?.getAttribute('data-nav-home') === 'true') {
+      initNav(false, bag);
+    }
     initFAQ(true, bag);
     return () => bag.clear();
   });

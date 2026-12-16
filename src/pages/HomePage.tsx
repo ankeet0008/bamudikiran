@@ -1,5 +1,15 @@
-import React, { useState } from 'react';
-import { ArrowDownRight, ArrowRight, Download, Plus } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Download, Plus } from 'lucide-react';
+import heroPortrait from '../pics/Stylish Vector Portrait on Orange Gradient-Photoroom.svg';
+import samayProjectImage from '../pics/1036602039290271488.jpg';
+import orvelProjectImage from '../pics/1038501995340672109.jpg';
+import averleighProjectImage from '../pics/1096274734316247907.jpg';
+import norholmProjectImage from '../pics/1152006779702252975.jpg';
+import upwellProjectImage from '../pics/412642384614387479.jpg';
+import stillroomProjectImage from '../pics/745345807110655593.jpg';
+import tubwellProjectImage from '../pics/850124867213580879.jpg';
+import statementPattern from '../pics/home-statement-pattern.svg';
+import workDividerPattern from '../pics/selected-work-divider.svg';
 import {
   FAQS,
   IMAGES,
@@ -7,9 +17,121 @@ import {
   PROJECTS,
   RESUME_ENTRIES,
   SERVICES,
-  TOOLS,
 } from '../data/portfolio';
 import { ResilientImage } from '../components/ResilientImage';
+
+const HOME_TOOLS = [
+  { name: 'Framer', filterName: 'Figma', count: 14, mark: 'F' },
+  { name: 'Wix Studio', filterName: 'Wix Studio', count: 13, mark: 'W' },
+  { name: 'Astro', filterName: 'Astro', count: 6, mark: '✦' },
+  { name: 'WordPress', filterName: 'WordPress', count: 5, mark: 'W' },
+  { name: 'Shopify', filterName: 'Shopify', count: 3, mark: 'S' },
+  { name: 'Custom code', filterName: 'Custom code', count: 3, mark: '</>' },
+  { name: 'Next.js', filterName: 'Next.js', count: 1, mark: 'N' },
+];
+
+interface HomeProjectCopy {
+  title: string;
+  platform: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  metricValue: string;
+  metricUnit: string;
+}
+
+const HOME_PROJECT_COPY: Record<string, HomeProjectCopy> = {
+  samay: {
+    title: 'Samay',
+    platform: 'Design',
+    subtitle: 'Healthcare booking app',
+    description:
+      'A simpler way to find the right care, book an appointment and keep every next step clear.',
+    tags: ['Healthcare', 'Booking', 'Product design'],
+    metricValue: '40',
+    metricUnit: 'days to launch',
+  },
+  orvel: {
+    title: 'Orvel',
+    platform: 'Framer',
+    subtitle: 'Independent beauty brand',
+    description:
+      'A considered storefront for everyday care, with product details and a quick, simple checkout.',
+    tags: ['Beauty', 'Framer', 'E-commerce'],
+    metricValue: '6',
+    metricUnit: 'days to launch',
+  },
+  averleigh: {
+    title: 'Averleigh',
+    platform: 'WordPress',
+    subtitle: 'Heritage golf club website',
+    description:
+      'An editorial home for a heritage golf club, with booking details that are easy to find and use.',
+    tags: ['Golf', 'WordPress', 'Booking'],
+    metricValue: '7',
+    metricUnit: 'days to launch',
+  },
+  'norholm-freight': {
+    title: 'Norholm Freight',
+    platform: 'Wix Studio',
+    subtitle: 'Freight and logistics',
+    description:
+      'A clear logistics website that turns complex freight services into a confident first conversation.',
+    tags: ['Logistics', 'Wix Studio', 'B2B'],
+    metricValue: '7',
+    metricUnit: 'days to launch',
+  },
+  upwell: {
+    title: 'Upwell',
+    platform: 'Framer',
+    subtitle: 'Growth marketing agency',
+    description:
+      'A sharp digital presence that turns a complex growth offer into a clear next step for new clients.',
+    tags: ['Growth', 'Framer', 'Strategy'],
+    metricValue: '5',
+    metricUnit: 'days to launch',
+  },
+  stillroom: {
+    title: 'Stillroom',
+    platform: 'Astro',
+    subtitle: 'Therapy practice',
+    description:
+      'A calmer online experience for a therapy practice, designed to make the first visit feel easier.',
+    tags: ['Therapy', 'Astro', 'Accessibility'],
+    metricValue: '8',
+    metricUnit: 'days to launch',
+  },
+  tubwell: {
+    title: 'Tubwell',
+    platform: 'WordPress',
+    subtitle: 'Dog and cat grooming studio, Portland',
+    description:
+      'A grooming studio with a self-wash room and pickup shop, designed to make a first booking feel easy.',
+    tags: ['Web design', 'WordPress', 'E-commerce', 'Booking'],
+    metricValue: '5',
+    metricUnit: 'pages, designed and built',
+  },
+};
+
+const HOME_PROJECT_IMAGES: Record<string, string> = {
+  samay: samayProjectImage,
+  orvel: orvelProjectImage,
+  averleigh: averleighProjectImage,
+  'norholm-freight': norholmProjectImage,
+  upwell: upwellProjectImage,
+  stillroom: stillroomProjectImage,
+  tubwell: tubwellProjectImage,
+};
+
+const HOME_SERVICE_DESCRIPTIONS = [
+  'Custom websites designed from a blank page for clarity, structure and intent.',
+  'Pixel-perfect builds that load fast and launch with a CMS you can run yourself.',
+  'Structure, wireframes and flows grounded in how your visitors actually behave.',
+  'Stores that sell the product properly, from product pages to checkout.',
+  'Updates, speed and technical support after launch, for as long as you need.',
+];
+
+const HOME_SERVICE_PREVIEW_BACKGROUNDS = ['#E6A99C', '#B9A4F2', '#F3F1ED', '#D7EEE8', '#EFE2CC'];
 
 interface HomePageProps {
   selectedTool: string | null;
@@ -29,6 +151,18 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenResumeModal,
 }) => {
   const [activeServiceIndex, setActiveServiceIndex] = useState<number>(0);
+
+  useEffect(() => {
+    const handleServiceChange = (event: Event) => {
+      const index = (event as CustomEvent<number>).detail;
+      if (Number.isInteger(index) && index >= 0 && index < SERVICES.length) {
+        setActiveServiceIndex(index);
+      }
+    };
+
+    window.addEventListener('home-service-change', handleServiceChange);
+    return () => window.removeEventListener('home-service-change', handleServiceChange);
+  }, []);
 
   const visibleProjects = selectedTool
     ? PROJECTS.filter((p) =>
@@ -56,176 +190,188 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <main className="relative z-10 bg-warm-off-white">
       {/* 1. HERO SECTION */}
-      <section className="relative w-full bg-vivid-orange overflow-hidden min-h-[620px] lg:min-h-[720px] flex flex-col justify-between">
-        <div className="max-w-[1440px] w-full mx-auto px-5 md:px-10 lg:px-page-x-desktop pt-8 pb-8 relative z-20 flex-1 flex flex-col justify-between">
-          {/* Top Row: Floating White Intro Card on Right */}
-          <div className="flex justify-end">
-            <article
-              data-anim="hero-card"
-              className="w-full max-w-[340px] rounded-2xl bg-surface-white border border-outline-hairline p-6 flex flex-col gap-5 shadow-lg"
-            >
+      <section data-anim="home-hero" className="home-hero-shell">
+        <div className="home-hero-panel">
+          <div className="home-hero-stage">
+            <div className="home-hero-identity" data-anim="hero-intro-item hero-identity">
+              <ResilientImage
+                src={heroPortrait}
+                alt="Dibya"
+                fallbackTitle="AN"
+                className="home-hero-avatar"
+              />
               <div>
-                <h1 className="font-title text-title-lg text-near-black text-balance">
-                  Hi, I&apos;m <span className="text-primary">Ankit.</span> I build fast, modern
-                  websites for brands, founders and creators.
-                </h1>
+                <p className="font-title text-body-md font-bold text-white">Dibya</p>
+                <span className="home-hero-code">&lt;h1&gt;</span>
               </div>
-              <ul className="flex flex-col gap-1.5 border-t border-outline-hairline pt-4">
-                <li className="font-mono text-mono-md text-muted-gray-dark">
-                  / B.Tech CSE (AI &amp; ML) student
-                </li>
-                <li className="font-mono text-mono-md text-muted-gray-dark">
-                  / Co-Lead of Cybersecurity Club
-                </li>
-                <li className="font-mono text-mono-md text-muted-gray-dark">
-                  / 45+ websites shipped worldwide
-                </li>
-              </ul>
-              <div className="flex items-center gap-3 border-t border-outline-hairline pt-4">
-                <ResilientImage
-                  src={IMAGES.portraitStudio}
-                  alt="Ankit Naik avatar"
-                  fallbackTitle="AN"
-                  className="w-9 h-9 rounded-full object-cover shrink-0"
-                />
-                <div>
-                  <p className="font-body font-medium text-body-sm text-near-black">Ankit Naik</p>
-                  <p className="font-mono text-mono-md text-muted-gray-dark">
-                    Web developer &amp; designer
-                  </p>
+            </div>
+
+            <h1
+              data-anim="hero-wordmark"
+              className="home-hero-wordmark"
+              aria-label="Dibya"
+            >
+              DIBYA
+            </h1>
+            <span className="home-hero-close-tag" aria-hidden="true">&lt;/h1&gt;</span>
+
+            <div className="home-hero-portrait-wrap">
+              <ResilientImage
+                src={heroPortrait}
+                alt="Illustrated portrait of Dibya"
+                fallbackTitle="Dibya"
+                data-anim="hero-portrait"
+                className="home-hero-portrait"
+              />
+            </div>
+
+            <div className="home-hero-actions">
+              <div data-anim="hero-intro-item">
+                <p className="home-hero-role">— WEBSITE &amp; UI/UX DESIGNER</p>
+                <div className="home-hero-action-row">
+                  <button
+                    type="button"
+                    data-anim="pill-btn"
+                    onClick={scrollToWorks}
+                    className="home-hero-work-button"
+                  >
+                    <span>View my work</span>
+                    <span data-anim="pill-arrow" className="home-hero-round-arrow">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenContactModal()}
+                    className="home-hero-contact-link"
+                  >
+                    Get in touch
+                  </button>
                 </div>
               </div>
+
+              <div className="home-hero-trust" data-anim="hero-intro-item">
+                <div className="home-hero-avatar-stack" data-anim="hero-avatars">
+                  {['AN', 'UX', 'UI', 'WD'].map((initials) => (
+                    <span key={initials} className="home-hero-stack-avatar" aria-hidden="true">
+                      {initials}
+                    </span>
+                  ))}
+                  <span className="home-hero-stack-count" aria-hidden="true">+12</span>
+                </div>
+                <p>Trusted by founders and teams in four countries</p>
+              </div>
+            </div>
+          </div>
+
+          <article data-anim="hero-card" className="home-hero-card">
+            <nav aria-label="Hero navigation" className="home-hero-card-nav" data-anim="hero-intro-item">
+              <button type="button" onClick={scrollToWorks}>Work</button>
+              <button type="button" onClick={onNavigateAbout}>About</button>
               <button
                 type="button"
-                data-anim="pill-btn"
-                onClick={onOpenResumeModal}
-                className="relative overflow-hidden inline-flex items-center justify-between gap-4 rounded-full bg-near-black text-on-dark px-5 py-3 cursor-pointer"
+                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                <span
-                  data-anim="pill-fill"
-                  className="pointer-events-none absolute w-4 h-4 rounded-full bg-vivid-orange -translate-x-1/2 -translate-y-1/2 scale-0"
-                  aria-hidden="true"
-                />
-                <span className="relative z-10 font-label text-label-lg">Download CV</span>
-                <span
-                  data-anim="pill-arrow"
-                  aria-hidden="true"
-                  className="relative z-10 w-2.5 h-2.5 rounded-full bg-vivid-orange"
-                />
+                Services
               </button>
-            </article>
-          </div>
+              <button type="button" onClick={() => onOpenContactModal()}>Contact</button>
+            </nav>
 
-          {/* Bottom Left: Available for work badge */}
-          <div className="mt-8 lg:mt-0 flex items-center justify-between">
-            <button
-              type="button"
-              data-anim="pill-btn"
-              onClick={scrollToWorks}
-              className="group relative overflow-hidden inline-flex items-center gap-3 rounded-full bg-surface-white/95 px-4 py-2 border border-outline-hairline hover:bg-surface-white transition-colors cursor-pointer"
-            >
-              <span
-                data-anim="pill-fill"
-                className="pointer-events-none absolute w-4 h-4 rounded-full bg-vivid-orange/15 -translate-x-1/2 -translate-y-1/2 scale-0"
-                aria-hidden="true"
-              />
-              <span className="relative z-10 w-2 h-2 rounded-full bg-status-green shrink-0" aria-hidden="true" />
-              <span className="relative z-10 font-mono text-mono-md text-near-black">
-                Available for work
-              </span>
-              <span
-                data-anim="pill-arrow"
-                className="relative z-10 inline-flex items-center justify-center w-6 h-6 rounded-full bg-near-black text-on-dark"
-              >
-                <ArrowDownRight className="w-3.5 h-3.5" />
-              </span>
-            </button>
-          </div>
-        </div>
+            <div className="home-hero-card-intro" data-anim="hero-intro-item">
+              <h2>
+                Hi, I&apos;m <span>Dibya.</span> I build <span>fast, modern</span> websites for
+                brands, founders and creators.
+              </h2>
+              <ul>
+                <li>— CLEAN, ACCESSIBLE CODE</li>
+                <li>— SMOOTH MOTION</li>
+                <li>— RESPONSIVE ON EVERY SCREEN</li>
+              </ul>
+            </div>
 
-        {/* Giant Cropped White Name Behind Portrait */}
-        <div className="pointer-events-none select-none absolute inset-x-0 bottom-0 flex items-end justify-center overflow-hidden z-10">
-          <span
-            data-anim="hero-wordmark"
-            className="hero-wordmark font-headline font-bold text-on-dark tracking-tighter uppercase translate-y-[8%]"
-          >
-            ANKIT
-          </span>
-        </div>
+            <div className="home-hero-resume" data-anim="hero-intro-item">
+              <p className="home-hero-eyebrow">RÉSUMÉ</p>
+              <div className="home-hero-resume-card">
+                <p className="font-title text-body-md font-bold text-near-black">Dibya</p>
+                <p className="home-hero-resume-detail">
+                  Web developer and designer · B.Tech CSE (AI &amp; ML)
+                </p>
+                <button
+                  type="button"
+                  data-anim="pill-btn"
+                  onClick={onOpenResumeModal}
+                  className="home-hero-download-button"
+                >
+                  <span
+                    data-anim="pill-fill"
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-vivid-orange"
+                    aria-hidden="true"
+                  />
+                  <span className="relative z-10">Download CV</span>
+                  <span data-anim="pill-arrow" className="home-hero-round-arrow">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </button>
+              </div>
+              <p className="home-hero-pdf-caption">VIEW PDF · 2 PAGES</p>
+            </div>
 
-        {/* Layered Vector Illustration Portrait */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center z-10">
-          <ResilientImage
-            src={IMAGES.heroIllustration}
-            alt="Illustrated portrait of Ankit Naik"
-            fallbackTitle="Ankit Naik"
-            data-anim="hero-portrait"
-            className="w-[300px] sm:w-[380px] lg:w-[460px] h-[340px] sm:h-[420px] lg:h-[500px] object-cover object-top rounded-t-2xl"
-          />
+            <div className="home-hero-availability" data-anim="hero-intro-item">
+              <p><span aria-hidden="true" /> AVAILABLE FOR WORK</p>
+              <span>Freelance · from January</span>
+            </div>
+          </article>
         </div>
       </section>
 
       {/* 2. STATEMENT SECTION */}
-      <section className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pt-20 pb-12 lg:pt-section-lg lg:pb-14 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-9">
-            <p className="font-headline text-headline-lg-mobile md:text-headline-xl lg:text-display-lg text-balance">
-              <span data-anim="scrub-text" className="text-muted-gray-dark">
-                A website is the first meeting with most of your customers.
-              </span>
-              <span data-anim="scrub-text-end" className="text-near-black font-semibold">
-                {' '}
-                I make sure it goes well.
-              </span>
-            </p>
-          </div>
-          <div className="lg:col-span-3 flex justify-end">
-            <div
-              data-anim="fade-up"
-              className="relative w-36 h-36 rounded-2xl pattern-band border border-outline-hairline flex items-start justify-start p-2"
-            >
-              <ResilientImage
-                src={IMAGES.portraitStudio}
-                alt="Studio snapshot"
-                fallbackTitle="AN"
-                className="w-16 h-16 rounded-lg object-cover border-2 border-surface-white shadow-sm"
-              />
-            </div>
-          </div>
-        </div>
+      <section data-anim="statement-section" className="home-statement-section">
+        <div
+          data-anim="statement-pattern"
+          className="home-statement-pattern"
+          style={{
+            backgroundImage: `url("${statementPattern}")`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '112px 112px',
+          }}
+          aria-hidden="true"
+        />
+        <h2 className="home-statement-headline">
+          <span data-anim="statement-line" className="home-statement-line">
+            A website is the first meeting
+          </span>{' '}
+          <span data-anim="statement-line" className="home-statement-line">
+            with most of your customers.
+          </span>{' '}
+          <span data-anim="statement-line" className="home-statement-line">
+            I make sure it goes well.
+          </span>
+        </h2>
       </section>
 
       {/* 3. TOOLS STRIP */}
-      <section className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-12">
-        <div
-          data-anim="tools-strip"
-          className="flex flex-wrap items-center gap-3 border-t border-b border-outline-hairline py-6"
-        >
-          {TOOLS.map((tool) => {
-            const isActive = selectedTool === tool.name;
+      <section className="home-tools-section">
+        <div data-anim="tools-strip" className="home-tools-row">
+          {HOME_TOOLS.map((tool) => {
+            const isActive = selectedTool === tool.filterName;
             return (
               <button
                 key={tool.name}
                 type="button"
                 data-anim="tool-chip"
-                onClick={() => handleToolClick(tool.name)}
+                onClick={() => handleToolClick(tool.filterName)}
                 aria-pressed={isActive}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive
-                    ? 'bg-near-black border-near-black text-on-dark'
-                    : 'bg-surface-white border-outline-hairline text-near-black hover:bg-surface-tint'
-                }`}
+                className="home-tool-chip inline-flex items-center whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-vivid-orange" aria-hidden="true" />
-                <span className="font-mono text-mono-md">{tool.name}</span>
-                <span
-                  data-anim="tool-count"
-                  data-target={tool.count}
-                  className={`font-mono text-mono-md tabular-nums ${
-                    isActive ? 'text-muted-gray' : 'text-muted-gray-dark'
-                  }`}
-                >
-                  {tool.count}
+                <span className="home-tool-icon" data-tool={tool.name} aria-hidden="true">
+                  {tool.mark}
+                </span>
+                <span className="home-tool-name">{tool.name}</span>
+                <span className="home-tool-count">
+                  <span data-anim="tool-count" data-target={tool.count}>
+                    {tool.count}
+                  </span>{' '}
+                  live
                 </span>
               </button>
             );
@@ -234,46 +380,49 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 4. THREE SMALL TEXT COLUMNS */}
-      <section className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-20 lg:pb-section-lg">
-        <div data-anim="text-columns" className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-          <div data-anim="text-col">
-            <h2 className="font-mono text-mono-md text-near-black mb-3">What I do</h2>
-            <p className="font-body text-body-md text-muted-gray-dark text-pretty">
-              Websites designed from a blank page and built on the platform that fits your team —
-              from Figma prototypes to clean Astro, Next.js, and CMS builds.
+      <section className="home-columns-section">
+        <div data-anim="text-columns" className="home-columns-grid">
+          <span data-anim="columns-topline" className="home-columns-topline" aria-hidden="true" />
+          <div data-anim="text-col" className="home-column">
+            <h2>What I do</h2>
+            <p>
+              Websites designed from a blank page and built on the platform that suits you, from
+              Wix Studio and Framer to Astro, WordPress and custom code.
             </p>
           </div>
-          <div data-anim="text-col">
-            <h2 className="font-mono text-mono-md text-near-black mb-3">Who it&apos;s for</h2>
-            <p className="font-body text-body-md text-muted-gray-dark text-pretty">
-              Founders, studios, and growing brands that need a sharp digital presence, clear
-              positioning, and a site they can update without friction.
+          <div data-anim="text-col" className="home-column">
+            <span data-anim="column-rule" className="home-column-rule" aria-hidden="true" />
+            <h2>Who it&apos;s for</h2>
+            <p>
+              Founders, studios and established brands across the United States, United Kingdom,
+              Europe and the Middle East whose site no longer matches the business.
             </p>
           </div>
-          <div data-anim="text-col">
-            <h2 className="font-mono text-mono-md text-near-black mb-3">What you get</h2>
-            <p className="font-body text-body-md text-muted-gray-dark text-pretty">
-              A responsive site that loads in under a second, reads clearly on every screen size,
-              and ships with clean handoff documentation.
+          <div data-anim="text-col" className="home-column">
+            <span data-anim="column-rule" className="home-column-rule" aria-hidden="true" />
+            <h2>What you get</h2>
+            <p>
+              A site that loads fast, reads clearly on every screen and launches with a CMS you can
+              run yourself.{' '}
+              <button type="button" onClick={onNavigateAbout} className="home-about-link">
+                About me
+              </button>
             </p>
           </div>
         </div>
       </section>
 
-      {/* 5. SELECTED WORK (45) */}
-      <section
-        id="works"
-        className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-20 lg:pb-section-lg"
-      >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-t border-outline-hairline pt-10">
+      {/* 5. SELECTED WORK (46) */}
+      <section id="works" className="home-work-section">
+        <div className="home-work-heading-row">
           <div>
             <h2
               data-anim="split-text"
-              className="font-headline text-display-lg-mobile lg:text-display-lg text-near-black"
+              className="home-work-heading"
             >
               Selected work{' '}
-              <sup className="font-mono text-mono-md text-muted-gray-dark align-super tabular-nums">
-                (45)
+              <sup className="home-work-count">
+                (46)
               </sup>
             </h2>
             {selectedTool && (
@@ -283,57 +432,56 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             )}
           </div>
-          <button
-            type="button"
-            data-anim="fade-up"
-            onClick={() => onSelectTool(null)}
-            className="font-label text-label-lg underline underline-offset-4 text-near-black hover:text-primary shrink-0 self-start md:self-auto cursor-pointer"
-          >
-            {selectedTool ? 'Show all projects' : 'All projects'}
-          </button>
+          <div data-anim="fade-up" className="home-work-summary">
+            <p>
+              A product case study and six recent launches, each designed from a blank page.
+            </p>
+            <button type="button" onClick={() => onSelectTool(null)}>
+              {selectedTool ? 'Show all projects' : 'All 46 projects'}
+            </button>
+          </div>
         </div>
 
-        <div data-anim="work-stack" className="flex flex-col gap-8">
+        <div data-anim="work-stack" className="home-project-stack">
           {visibleProjects.map((project, idx) => {
-            const isDark = project.variant === 'dark';
+            const copy = HOME_PROJECT_COPY[project.slug];
+            const projectNumber = String(PROJECTS.indexOf(project) + 1).padStart(2, '0');
             return (
               <article
                 key={project.slug}
                 data-anim="work-card"
                 data-index={idx}
-                className={`grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border ${
-                  isDark
-                    ? 'bg-charcoal-card text-on-dark border-outline-dark'
-                    : 'bg-surface-white text-near-black border-outline-hairline'
-                }`}
+                data-project={project.slug}
+                className="home-project-card"
               >
-                <div className="lg:col-span-6 p-7 md:p-10 flex flex-col justify-between gap-8">
-                  <div>
+                <div className="home-project-copy">
+                  <div data-anim="work-item" className="home-project-meta">
+                    <span>{projectNumber} / 07</span>
+                    <span>{copy.platform}</span>
+                  </div>
+                  <div className="home-project-main">
                     <h3
                       data-anim="work-item"
-                      className={`font-headline text-headline-lg-mobile md:text-headline-lg mb-3 ${
-                        isDark ? 'text-on-dark' : 'text-near-black'
+                      className={`home-project-title${
+                        project.slug === 'norholm-freight' ? ' home-project-title-long' : ''
                       }`}
                     >
-                      {project.title}
+                      {copy.title}
                     </h3>
                     <p
                       data-anim="work-item"
-                      className={`font-body text-body-md max-w-md mb-5 ${
-                        isDark ? 'text-muted-gray' : 'text-muted-gray-dark'
-                      }`}
+                      className="home-project-subtitle"
                     >
-                      {project.summary}
+                      {copy.subtitle}
                     </p>
-                    <div data-anim="work-item" className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
+                    <p data-anim="work-item" className="home-project-description">
+                      {copy.description}
+                    </p>
+                    <div data-anim="work-item" className="home-project-tags">
+                      {copy.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`font-mono text-mono-md rounded-full border px-3 py-1 ${
-                            isDark
-                              ? 'border-outline-dark bg-near-black text-on-dark'
-                              : 'border-outline-hairline text-near-black'
-                          }`}
+                          className="home-project-tag"
                         >
                           {tag}
                         </span>
@@ -341,53 +489,34 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                   </div>
 
-                  <div
-                    data-anim="work-item"
-                    className={`flex items-end justify-between gap-4 pt-6 border-t ${
-                      isDark ? 'border-outline-dark' : 'border-outline-hairline'
-                    }`}
-                  >
-                    <div>
+                  <div data-anim="work-item" className="home-project-footer">
+                    <div className="home-project-metric">
                       <span
                         data-anim="work-number"
-                        data-target={project.metricValue}
-                        className="font-headline text-headline-xl text-vivid-orange tabular-nums leading-none"
+                        data-target={copy.metricValue}
+                        className="home-project-number"
                       >
-                        {project.metricValue}
+                        {copy.metricValue}
                       </span>
-                      <span
-                        className={`block font-mono text-mono-md mt-1 ${
-                          isDark ? 'text-muted-gray' : 'text-muted-gray-dark'
-                        }`}
-                      >
-                        {project.metricUnit}
+                      <span className="home-project-metric-caption">
+                        {copy.metricUnit}
                       </span>
                     </div>
                     <button
                       type="button"
                       data-anim="pill-btn work-btn"
                       onClick={() => onSelectProject(project.slug)}
-                      className={`group relative overflow-hidden inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2 whitespace-nowrap shrink-0 cursor-pointer ${
-                        isDark ? 'bg-surface-white text-near-black' : 'bg-near-black text-on-dark'
-                      }`}
+                      className="home-project-cta"
                     >
                       <span
                         data-anim="pill-fill"
-                        className="pointer-events-none absolute w-4 h-4 rounded-full bg-vivid-orange -translate-x-1/2 -translate-y-1/2 scale-0"
+                        className="home-project-cta-fill"
                         aria-hidden="true"
                       />
-                      <span
-                        className={`relative z-10 font-label text-label-lg transition-colors duration-state-change ${
-                          isDark ? 'group-hover:text-on-primary' : ''
-                        }`}
-                      >
-                        View case study
-                      </span>
+                      <span className="home-project-cta-label">View case study</span>
                       <span
                         data-anim="pill-arrow"
-                        className={`relative z-10 inline-flex items-center justify-center w-7 h-7 rounded-full ${
-                          isDark ? 'bg-near-black text-on-dark' : 'bg-surface-white text-near-black'
-                        }`}
+                        className="home-project-cta-arrow"
                       >
                         <ArrowRight className="w-4 h-4" />
                       </span>
@@ -397,7 +526,6 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div
                   data-anim="work-media"
-                  data-cursor="view"
                   onClick={() => onSelectProject(project.slug)}
                   role="button"
                   tabIndex={0}
@@ -407,16 +535,23 @@ export const HomePage: React.FC<HomePageProps> = ({
                       onSelectProject(project.slug);
                     }
                   }}
-                  aria-label={`Open ${project.title} case study`}
-                  className={`lg:col-span-6 ${project.mediaBgClass} min-h-[320px] lg:min-h-[420px] overflow-hidden cursor-pointer`}
+                  aria-label={`Open ${copy.title} case study`}
+                  className="home-project-media"
                 >
                   <ResilientImage
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fallbackTitle={project.title}
+                    src={HOME_PROJECT_IMAGES[project.slug]}
+                    alt={`Landscape artwork for the ${copy.title} project`}
+                    fallbackTitle={copy.title}
                     data-anim="work-img"
-                    className="w-full h-full object-cover"
+                    className="home-project-image"
                   />
+                  <span
+                    data-anim="work-cursor"
+                    className="home-work-view-cursor"
+                    aria-hidden="true"
+                  >
+                    View case
+                  </span>
                 </div>
               </article>
             );
@@ -425,133 +560,143 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 6. DECORATIVE ORANGE PATTERN DIVIDER BAND */}
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-16">
+      <div className="home-work-divider-wrap">
         <div
-          data-anim="divider-band"
-          className="w-full h-10 rounded-full border border-outline-hairline overflow-hidden"
+          data-anim="work-divider"
+          className="home-work-divider"
           aria-hidden="true"
         >
-          <div data-anim="divider-track" className="flex w-[200%] h-full">
-            <div className="w-1/2 h-full pattern-band" />
-            <div className="w-1/2 h-full pattern-band" />
+          <div data-anim="work-divider-track" className="home-work-divider-track">
+            <div
+              className="home-work-divider-pattern"
+              style={{ backgroundImage: `url("${workDividerPattern}")` }}
+            />
+            <div
+              className="home-work-divider-pattern"
+              style={{ backgroundImage: `url("${workDividerPattern}")` }}
+            />
           </div>
         </div>
       </div>
 
       {/* 7. FIVE THINGS I DO WELL */}
-      <section
-        id="services"
-        className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-page-x-desktop pb-20 lg:pb-section-lg"
-      >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <h2
-            data-anim="split-text"
-            className="font-headline text-display-lg-mobile lg:text-display-lg text-near-black"
-          >
-            Five things I do well
-          </h2>
-          <p
-            data-anim="fade-up"
-            className="font-body text-body-sm text-muted-gray-dark max-w-xs md:text-right"
-          >
-            Focused capabilities from first wireframe to production deployment.
-          </p>
+      <section id="services" className="home-services-section">
+        <div className="home-services-heading-row">
+          <div className="home-services-heading-mask">
+            <h2 data-anim="service-heading" className="home-services-heading">
+              Five things I do well
+            </h2>
+          </div>
+          <div className="home-services-intro">
+            <p>
+              One person from the first call to launch day and after: design, build and support.
+            </p>
+            <a data-anim="service-all-link" href="#services-list">
+              All services
+            </a>
+          </div>
         </div>
 
-        <div data-anim="hover-list" className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-8 divide-y divide-outline-hairline border-t border-b border-outline-hairline">
-            {SERVICES.map((service, index) => {
-              const isActive = activeServiceIndex === index;
-              return (
-                <button
-                  key={service.index}
-                  type="button"
-                  data-anim="hover-row"
-                  data-service-title={service.title}
-                  data-service-tag={service.tag}
-                  onMouseEnter={() => setActiveServiceIndex(index)}
-                  onFocus={() => setActiveServiceIndex(index)}
-                  onClick={() => onOpenContactModal(service.title)}
-                  className="w-full text-left group py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
-                >
-                  <div className="flex items-center gap-5">
-                    <span
-                      data-anim="hover-index"
-                      className={`font-mono text-mono-md tabular-nums transition-colors ${
-                        isActive ? 'text-vivid-orange' : 'text-muted-gray-dark'
-                      }`}
-                    >
-                      {service.index}
-                    </span>
-                    <h3
-                      data-anim="hover-title"
-                      className="font-headline text-headline-lg-mobile md:text-headline-lg text-near-black"
-                    >
-                      {service.title}
-                    </h3>
-                  </div>
-                  <p className="font-body text-body-sm text-muted-gray-dark sm:max-w-xs sm:text-right">
-                    {service.shortDesc}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right-side Column: Static mobile / resting desktop slot + floating cursor-following preview */}
-          <div className="lg:col-span-4">
-            <div className="rounded-2xl bg-accent-lavender p-5 border border-outline-hairline md:bg-accent-lavender/35">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-mono-md text-near-black">{activeService.tag}</span>
-                <span className="w-2 h-2 rounded-full bg-vivid-orange" aria-hidden="true" />
-              </div>
-              <div className="overflow-hidden rounded-xl">
-                <ResilientImage
-                  src={IMAGES.servicePreview}
-                  alt={`${activeService.title} service preview`}
-                  fallbackTitle={activeService.title}
-                  className="w-full h-56 object-cover"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3 mt-4">
-                <p className="font-title text-title-lg text-near-black">{activeService.title}</p>
-                <button
-                  type="button"
-                  onClick={() => onOpenContactModal(activeService.title)}
-                  className="font-mono text-mono-md text-primary underline underline-offset-4 hover:text-near-black transition-colors cursor-pointer"
-                >
-                  Inquire
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Floating Cursor-Following Purple Preview Card (Desktop >= 768px) */}
-          <div
-            data-anim="hover-preview"
-            aria-hidden="true"
-            className="hidden md:block absolute top-0 left-0 w-[300px] rounded-2xl bg-accent-lavender p-4 border border-outline-hairline shadow-xl pointer-events-none z-30 opacity-0 scale-[0.8]"
+        <div data-anim="hover-list" className="home-services-layout">
+          <aside
+            data-anim="service-preview"
+            data-service-index={activeServiceIndex}
+            style={{ backgroundColor: HOME_SERVICE_PREVIEW_BACKGROUNDS[activeServiceIndex] }}
+            className="home-services-preview"
+            aria-label={`${activeService.title} project preview`}
           >
-            <div className="flex items-center justify-between mb-2.5">
-              <span data-anim="hover-preview-tag" className="font-mono text-mono-md text-near-black">
-                {activeService.tag}
+            <div data-anim="service-preview-body" className="home-services-preview-body">
+              <div className="home-service-phone" aria-hidden="true">
+                <div className="home-service-phone-screen">
+                  <div className="home-service-phone-topbar">
+                    <span>ATELIER</span>
+                    <span>☰</span>
+                  </div>
+                  <span className="home-service-phone-kicker">{activeService.title}</span>
+                  <h3>Precision,<br />worn quietly.</h3>
+                  <p>TIME, REFINED.</p>
+                  <div className="home-service-watch-illustration home-service-watch-phone">
+                    <span className="home-service-watch-strap" />
+                    <span className="home-service-watch-face" />
+                  </div>
+                  <span className="home-service-phone-cta">EXPLORE THE COLLECTION</span>
+                </div>
+              </div>
+
+              <div className="home-service-site-frame" aria-hidden="true">
+                <div className="home-service-site-viewport">
+                  <div data-anim="service-site-scroll" className="home-service-site-scroll">
+                    <div className="home-service-site-hero">
+                      <div>
+                        <span className="home-service-site-brand">ATELIER / 1986</span>
+                        <h3>Precision,<br />worn quietly.</h3>
+                        <p>CRAFTED FOR EVERY MOMENT.</p>
+                        <span className="home-service-site-cta">DISCOVER THE COLLECTION</span>
+                      </div>
+                      <div className="home-service-watch-illustration home-service-watch-large">
+                        <span className="home-service-watch-strap" />
+                        <span className="home-service-watch-face" />
+                      </div>
+                    </div>
+                    <div className="home-service-site-products">
+                      <span className="home-service-site-eyebrow">THE TIMEPIECE COLLECTION</span>
+                      <div className="home-service-product-grid">
+                        {['01', '02', '03', '04'].map((watch) => (
+                          <div className="home-service-product" key={watch}>
+                            <span className="home-service-product-watch">
+                              <span />
+                            </span>
+                            <span>CLASSIC / {watch}</span>
+                            <span>Automatic · 38mm</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="home-service-site-editorial">
+                      <span>MADE TO LAST</span>
+                      <h4>A lifetime,<br />measured well.</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="home-services-counter" aria-live="polite">
+              <span className="home-services-counter-window">
+                <span data-anim="service-current-count">{activeService.index}</span>
               </span>
-              <span className="w-2 h-2 rounded-full bg-vivid-orange" />
+              <span>&nbsp; / &nbsp;05</span>
             </div>
-            <div className="overflow-hidden rounded-xl">
-              <ResilientImage
-                src={IMAGES.servicePreview}
-                alt=""
-                fallbackTitle={activeService.title}
-                className="w-full h-44 object-cover"
-              />
+            <div className="home-services-progress" aria-hidden="true">
+              <span data-anim="service-progress" />
             </div>
-            <p
-              data-anim="hover-preview-title"
-              className="font-title text-title-lg text-near-black mt-3"
-            >
-              {activeService.title}
-            </p>
+          </aside>
+
+          <div data-anim="service-list" id="services-list" className="home-service-list">
+            <div data-anim="service-list-line" className="home-service-list-line" />
+            {SERVICES.map((service, index) => (
+              <button
+                key={service.index}
+                type="button"
+                data-anim="hover-row"
+                data-service-index={index}
+                data-service-title={service.title}
+                onFocus={() => setActiveServiceIndex(index)}
+                onClick={() => onOpenContactModal(service.title)}
+                className="home-service-row"
+              >
+                <span data-anim="hover-index" className="home-service-index">
+                  {service.index}
+                </span>
+                <span className="home-service-title-mask">
+                  <span data-anim="hover-title" className="home-service-title">
+                    {service.title}
+                  </span>
+                </span>
+                <span data-anim="service-description" className="home-service-description">
+                  {HOME_SERVICE_DESCRIPTIONS[index]}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       </section>
