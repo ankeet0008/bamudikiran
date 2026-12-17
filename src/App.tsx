@@ -46,14 +46,14 @@ export default function App() {
 
   useEffect(() => {
     if (route.view === 'about') {
-      document.title = 'About — Ankit Naik Portfolio';
+      document.title = 'About — Dibya Naik Portfolio';
     } else if (route.view === 'case-study') {
       const project = PROJECTS.find((p) => p.slug === route.slug);
       document.title = project
-        ? `${project.title} Case Study — Ankit Naik Portfolio`
-        : 'Case Study — Ankit Naik Portfolio';
+        ? `${project.title} Case Study — Dibya Naik Portfolio`
+        : 'Case Study — Dibya Naik Portfolio';
     } else {
-      document.title = 'Ankit Naik — Web Developer & Designer';
+      document.title = 'Dibya Naik — Web Developer & Designer';
     }
   }, [route]);
 

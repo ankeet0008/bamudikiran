@@ -123,6 +123,8 @@ const HOME_PROJECT_IMAGES: Record<string, string> = {
   tubwell: tubwellProjectImage,
 };
 
+const HOME_PROJECT_TRAIL_IMAGES = Object.values(HOME_PROJECT_IMAGES);
+
 const HOME_SERVICE_DESCRIPTIONS = [
   'Custom websites designed from a blank page for clarity, structure and intent.',
   'Pixel-perfect builds that load fast and launch with a CMS you can run yourself.',
@@ -162,6 +164,78 @@ export const HomePage: React.FC<HomePageProps> = ({
 
     window.addEventListener('home-service-change', handleServiceChange);
     return () => window.removeEventListener('home-service-change', handleServiceChange);
+  }, []);
+
+  useEffect(() => {
+    const trailMedia = window.matchMedia(
+      '(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
+    const main = document.querySelector('main');
+    const hero = main?.querySelector<HTMLElement>('[data-anim="home-hero"]');
+    const selectedWork = main?.querySelector<HTMLElement>('#works');
+    const activeImages: HTMLImageElement[] = [];
+    let imageIndex = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let hasLastPosition = false;
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (!trailMedia.matches || event.pointerType === 'touch' || !hero || !selectedWork) {
+        hasLastPosition = false;
+        return;
+      }
+
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      const workTop = selectedWork.getBoundingClientRect().top;
+      if (event.clientY < heroBottom || event.clientY > workTop) {
+        hasLastPosition = false;
+        return;
+      }
+
+      if (!hasLastPosition) {
+        lastX = event.clientX;
+        lastY = event.clientY;
+        hasLastPosition = true;
+        return;
+      }
+
+      const distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+      if (distance < 45) return;
+
+      lastX = event.clientX;
+      lastY = event.clientY;
+
+      const image = document.createElement('img');
+      image.src = HOME_PROJECT_TRAIL_IMAGES[imageIndex % HOME_PROJECT_TRAIL_IMAGES.length];
+      image.alt = '';
+      image.setAttribute('aria-hidden', 'true');
+      image.className = 'home-cursor-trail-image';
+      image.style.left = `${event.clientX}px`;
+      image.style.top = `${event.clientY}px`;
+      image.style.setProperty('--trail-rotation', `${Math.random() * 18 - 9}deg`);
+      image.addEventListener(
+        'animationend',
+        () => {
+          image.remove();
+          const index = activeImages.indexOf(image);
+          if (index !== -1) activeImages.splice(index, 1);
+        },
+        { once: true }
+      );
+      imageIndex += 1;
+      document.body.appendChild(image);
+      activeImages.push(image);
+
+      if (activeImages.length > 8) {
+        activeImages.shift()?.remove();
+      }
+    };
+
+    document.addEventListener('pointermove', handlePointerMove);
+    return () => {
+      document.removeEventListener('pointermove', handlePointerMove);
+      activeImages.forEach((image) => image.remove());
+    };
   }, []);
 
   const visibleProjects = selectedTool
@@ -673,6 +747,11 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div data-anim="service-list" id="services-list" className="home-service-list">
             <div data-anim="service-list-line" className="home-service-list-line" />
+            <div
+              data-anim="service-hover-highlight"
+              className="home-service-hover-highlight"
+              aria-hidden="true"
+            />
             {SERVICES.map((service, index) => (
               <button
                 key={service.index}
@@ -823,8 +902,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             >
               <ResilientImage
                 src={IMAGES.portraitStudio}
-                alt="Portrait of Ankit Naik in studio"
-                fallbackTitle="Ankit Naik"
+                alt="Portrait of Dibya Naik in studio"
+                fallbackTitle="Dibya Naik"
                 data-anim="portrait-img"
                 className="w-full h-[400px] object-cover object-top"
               />
@@ -835,7 +914,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               data-anim="split-text"
               className="font-headline text-headline-lg-mobile md:text-headline-xl text-near-black text-balance"
             >
-              I&apos;m Ankit.{' '}
+              I&apos;m Dibya.{' '}
               <span className="text-muted-gray-dark">
                 I care about the details nobody notices until they&apos;re wrong.
               </span>
@@ -1007,7 +1086,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             >
               <ResilientImage
                 src={IMAGES.portraitStudio}
-                alt="Ankit Naik"
+                alt="Dibya Naik"
                 fallbackTitle="AN"
                 className="w-11 h-11 rounded-full object-cover shrink-0"
               />
@@ -1122,8 +1201,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           >
             <ResilientImage
               src={IMAGES.heroIllustration}
-              alt="Illustrated portrait of Ankit Naik"
-              fallbackTitle="Ankit Naik"
+              alt="Illustrated portrait of Dibya Naik"
+              fallbackTitle="Dibya Naik"
               data-anim="portrait-img"
               className="w-full h-full max-h-[380px] object-cover object-top"
             />

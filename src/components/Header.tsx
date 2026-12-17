@@ -81,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onNavigateHome()}
             className="font-headline text-title-lg font-bold tracking-tight text-near-black shrink-0 whitespace-nowrap cursor-pointer hover:text-primary transition-colors"
           >
-            {isHome ? 'Ankit' : 'Dibya'}
+            {isHome ? 'Dibya' : 'Dibya'}
           </button>
           <div
             data-anim="nav-item"

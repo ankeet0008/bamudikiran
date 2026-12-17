@@ -31,7 +31,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             data-anim="about-hero-meta"
             className="lg:col-span-4 flex flex-col gap-1.5 font-mono text-mono-md text-muted-gray-dark"
           >
-            <p className="text-near-black font-medium">Ankit Naik</p>
+            <p className="text-near-black font-medium">Dibya Naik</p>
             <p>Web developer and designer</p>
             <p>B.Tech CSE (AI &amp; ML) student</p>
             <p>Co-Lead of Cybersecurity Club</p>
@@ -48,7 +48,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             >
               <ResilientImage
                 src={IMAGES.aboutDesk}
-                alt="Ankit Naik working at his studio desk"
+                alt="Dibya Naik working at his studio desk"
                 fallbackTitle="Studio Desk"
                 className="w-full h-[360px] lg:h-[440px] object-cover"
               />
@@ -358,8 +358,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           >
             <ResilientImage
               src={IMAGES.portraitStudio}
-              alt="Portrait of Ankit Naik"
-              fallbackTitle="Ankit Naik"
+              alt="Portrait of Dibya Naik"
+              fallbackTitle="Dibya Naik"
               data-anim="portrait-img"
               className="w-full h-full object-cover object-top"
             />

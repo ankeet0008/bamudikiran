@@ -114,7 +114,7 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({
                 href={`mailto:ankit.naik@devstudio.in?subject=${encodeURIComponent(
                   `Project Inquiry: ${selectedService}`
                 )}&body=${encodeURIComponent(
-                  `Hi Ankit,\n\nName: ${name}\nEmail: ${email}\nScope: ${selectedService}\nTimeline: ${timeline}\n\n${details}`
+                  `Hi Dibya,\n\nName: ${name}\nEmail: ${email}\nScope: ${selectedService}\nTimeline: ${timeline}\n\n${details}`
                 )}`}
                 className="text-primary underline underline-offset-4"
               >
@@ -134,7 +134,7 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({
                 href={`mailto:ankit.naik@devstudio.in?subject=${encodeURIComponent(
                   `Project Inquiry: ${selectedService}`
                 )}&body=${encodeURIComponent(
-                  `Hi Ankit,\n\nName: ${name}\nScope: ${selectedService}\nTimeline: ${timeline}\n\n${details}`
+                  `Hi Dibya,\n\nName: ${name}\nScope: ${selectedService}\nTimeline: ${timeline}\n\n${details}`
                 )}`}
                 className="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg"
               >

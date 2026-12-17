@@ -18,7 +18,8 @@ function ensurePlugins() {
   if (typeof window === 'undefined' || !window.gsap || !window.ScrollTrigger || !window.SplitText) {
     return false;
   }
-  window.gsap.registerPlugin(window.ScrollTrigger, window.SplitText);
+  const plugins = [window.ScrollTrigger, window.SplitText, window.ScrollToPlugin].filter(Boolean);
+  window.gsap.registerPlugin(...plugins);
   pluginsRegistered = true;
   return true;
 }
@@ -1031,6 +1032,7 @@ export function initHoverList(isDesktop = true, bag = createListenerBag()) {
   const rows = Array.from(list.querySelectorAll('[data-anim="hover-row"]'));
   const heading = section.querySelector('[data-anim="service-heading"]');
   const listLine = section.querySelector('[data-anim="service-list-line"]');
+  const hoverHighlight = section.querySelector('[data-anim="service-hover-highlight"]');
   const previewBody = preview.querySelector('[data-anim="service-preview-body"]');
   const counter = preview.querySelector('[data-anim="service-current-count"]');
   const progress = preview.querySelector('[data-anim="service-progress"]');
@@ -1043,6 +1045,10 @@ export function initHoverList(isDesktop = true, bag = createListenerBag()) {
   let paused = false;
   let autoplayTween = null;
   let changeTimeline = null;
+
+  if (hoverHighlight && rows[0]) {
+    gsap.set(hoverHighlight, { y: 0, height: rows[0].offsetHeight, opacity: 0 });
+  }
 
   const animateIncomingPreview = () => {
     window.requestAnimationFrame(() => {
@@ -1127,6 +1133,17 @@ export function initHoverList(isDesktop = true, bag = createListenerBag()) {
     autoplayTween?.pause();
     changeService(index);
 
+    if (hoverHighlight) {
+      gsap.to(hoverHighlight, {
+        y: row.offsetTop,
+        height: row.offsetHeight,
+        opacity: 1,
+        duration: 0.4,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      });
+    }
+
     rows.forEach((other, otherIndex) => {
       const title = other.querySelector('[data-anim="hover-title"]');
       const indexEl = other.querySelector('[data-anim="hover-index"]');
@@ -1140,6 +1157,9 @@ export function initHoverList(isDesktop = true, bag = createListenerBag()) {
 
   const resetHoveredRows = () => {
     paused = false;
+    if (hoverHighlight) {
+      gsap.to(hoverHighlight, { opacity: 0, duration: 0.2, ease: 'power2.out' });
+    }
     rows.forEach((row) => {
       row.classList.remove('is-active');
       const title = row.querySelector('[data-anim="hover-title"]');
@@ -1688,8 +1708,8 @@ export function initCursor(isDesktop = true, bag = createListenerBag()) {
 
 /**
  * 13. FOOTER
- * - Giant wordmark rises from yPercent: 100 to 0 scrubbed to footer reveal
- * - Email address underline draws in on hover (scaleX 0 -> 1)
+ * - Staggered footer reveal and fitted, variable-weight wordmark
+ * - Proximity hover, magnetic email arrow, and footer-only cursor follower
  */
 export function initFooter(isDesktop = true, bag = createListenerBag()) {
   const gsap = window.gsap;
@@ -1698,31 +1718,278 @@ export function initFooter(isDesktop = true, bag = createListenerBag()) {
 
   const wordmark = footer.querySelector('[data-anim="footer-wordmark"]');
   const emailLink = footer.querySelector('[data-anim="footer-email"]');
-  const emailLine = footer.querySelector('[data-anim="footer-email-line"]');
+  const wordmarkLetters = Array.from(
+    footer.querySelectorAll('[data-anim="footer-wordmark-letter"]')
+  );
+  const cursor = footer.querySelector('[data-anim="footer-cursor"]');
+  const emailArrow = footer.querySelector('[data-anim="footer-email-arrow"]');
+  const backToTop = footer.querySelector('[data-anim="footer-back-to-top"]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasHover =
+    isDesktop && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  if (wordmark) {
-    gsap.fromTo(
-      wordmark,
-      { yPercent: 100 },
+  let centers = [];
+  let hoverEnabled = false;
+
+  const measureCenters = () => {
+    centers = wordmarkLetters.map((letter) => {
+      const bounds = letter.getBoundingClientRect();
+      return {
+        x: bounds.left + bounds.width / 2 + window.scrollX,
+        y: bounds.top + bounds.height / 2 + window.scrollY,
+      };
+    });
+  };
+
+  const fitWordmark = () => {
+    if (!wordmark || !wordmark.isConnected) return;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    const availableWidth = wordmark.parentElement?.getBoundingClientRect().width || 0;
+    if (!context || availableWidth === 0) return;
+
+    const baseFontSize = 100;
+    context.font = `900 ${baseFontSize}px "Inter"`;
+    const widths = wordmarkLetters.map((letter) =>
+      context.measureText(letter.textContent || '').width
+    );
+    const tracking = baseFontSize * 0.05 * Math.max(0, wordmarkLetters.length - 1);
+    const measuredWidth = widths.reduce((total, width) => total + width, 0) - tracking;
+    if (measuredWidth <= 0) return;
+
+    const fontSize = (availableWidth / measuredWidth) * baseFontSize;
+    wordmark.style.fontSize = `${fontSize}px`;
+    wordmarkLetters.forEach((letter, index) => {
+      const mask = letter.parentElement;
+      if (!mask) return;
+      mask.style.width = `${(widths[index] * fontSize) / baseFontSize}px`;
+      mask.style.marginRight =
+        index < wordmarkLetters.length - 1 ? `${fontSize * -0.05}px` : '0px';
+    });
+    measureCenters();
+  };
+
+  fitWordmark();
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(fitWordmark);
+  }
+  bag.add(window, 'resize', fitWordmark);
+
+  if (reducedMotion) {
+    if (backToTop) {
+      bag.add(backToTop, 'click', () => {
+        const root = document.documentElement;
+        const previousScrollBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        root.scrollTop = 0;
+        document.body.scrollTop = 0;
+        root.style.scrollBehavior = previousScrollBehavior;
+      });
+    }
+    return;
+  }
+
+  const letterStates = wordmarkLetters.map((letter) => {
+    const state = { weight: 600 };
+    const applyWeight = () => {
+      letter.style.fontVariationSettings = `"wght" ${state.weight}`;
+    };
+    const setWeight = gsap.quickTo(state, 'weight', {
+      duration: 0.45,
+      ease: 'power3.out',
+      onUpdate: applyWeight,
+    });
+    applyWeight();
+    return { letter, state, applyWeight, setWeight };
+  });
+  let idleWaveTween = null;
+
+  const updateIdleWeights = () => {
+    letterStates.forEach(({ applyWeight }) => applyWeight());
+  };
+
+  const letterProxies = letterStates.map(({ state }) => state);
+  const touchIntroWave = !hasHover && letterProxies.length
+    ? gsap.timeline({ paused: true, onComplete: () => idleWaveTween?.play(0) })
+        .fromTo(
+          letterProxies,
+          { weight: 200 },
+          {
+            weight: 900,
+            duration: 0.4,
+            ease: 'sine.inOut',
+            stagger: 0.1,
+            immediateRender: false,
+            onUpdate: updateIdleWeights,
+          }
+        )
+        .to(letterProxies, {
+          weight: 600,
+          duration: 0.35,
+          ease: 'sine.inOut',
+          stagger: 0.08,
+          onUpdate: updateIdleWeights,
+        })
+    : null;
+  if (touchIntroWave) {
+    idleWaveTween = gsap.fromTo(
+      letterProxies,
+      { weight: 200 },
       {
-        yPercent: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: isDesktop ? 'main' : footer,
-          start: isDesktop ? 'bottom bottom' : 'top bottom',
-          end: isDesktop ? 'bottom 45%' : 'bottom bottom',
-          scrub: true,
-        },
+        weight: 900,
+        duration: 1.4,
+        ease: 'sine.inOut',
+        stagger: 0.15,
+        yoyo: true,
+        repeat: -1,
+        paused: true,
+        immediateRender: false,
+        onUpdate: updateIdleWeights,
       }
     );
   }
 
-  if (emailLink && emailLine) {
-    bag.add(emailLink, 'mouseenter', () => {
-      gsap.to(emailLine, { scaleX: 1, duration: 0.35, ease: 'power3.out' });
+  bag.add(window, 'scroll', measureCenters, { passive: true });
+
+  const revealItems = footer.querySelectorAll('[data-anim="footer-reveal"]');
+  gsap.fromTo(
+    footer,
+    { y: 60, borderTopLeftRadius: '72px', borderTopRightRadius: '72px' },
+    {
+      y: 0,
+      borderTopLeftRadius: '40px',
+      borderTopRightRadius: '40px',
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: footer, start: 'top 90%', once: true },
+    }
+  );
+  gsap.fromTo(
+    revealItems,
+    { y: 30, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.7,
+      stagger: 0.08,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: footer, start: 'top 90%', once: true },
+    }
+  );
+  gsap.fromTo(
+    footer.querySelectorAll('[data-anim="footer-divider"]'),
+    { scaleX: 0 },
+    {
+      scaleX: 1,
+      duration: 1,
+      stagger: 0.15,
+      ease: 'expo.out',
+      transformOrigin: 'left center',
+      scrollTrigger: { trigger: footer, start: 'top 90%', once: true },
+    }
+  );
+
+  if (wordmark && wordmarkLetters.length) {
+    gsap.fromTo(
+      wordmarkLetters,
+      { yPercent: 100, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 1.2,
+        stagger: 0.07,
+        ease: 'expo.out',
+        onComplete: () => {
+          hoverEnabled = true;
+          measureCenters();
+          touchIntroWave?.play(0);
+        },
+        scrollTrigger: { trigger: footer, start: 'top 60%', once: true },
+      }
+    );
+  }
+
+  if (hasHover && cursor) {
+    const xTo = gsap.quickTo(cursor, 'x', { duration: 0.3, ease: 'power3.out' });
+    const yTo = gsap.quickTo(cursor, 'y', { duration: 0.3, ease: 'power3.out' });
+
+    bag.add(footer, 'pointerenter', () => {
+      document.body.classList.add('site-footer-cursor-active');
     });
-    bag.add(emailLink, 'mouseleave', () => {
-      gsap.to(emailLine, { scaleX: 0, duration: 0.35, ease: 'power3.out' });
+    bag.add(footer, 'pointermove', (event) => {
+      gsap.to(cursor, { opacity: 1, duration: 0.15, overwrite: 'auto' });
+      xTo(event.clientX);
+      yTo(event.clientY);
+
+      if (!hoverEnabled || !centers.length) return;
+      const pointerX = event.clientX + window.scrollX;
+      const pointerY = event.clientY + window.scrollY;
+      const radius = Math.max(120, Math.min(380, window.innerWidth * 0.15));
+
+      letterStates.forEach(({ setWeight }, index) => {
+        const center = centers[index];
+        const distance = Math.hypot(pointerX - center.x, pointerY - center.y);
+        const t = Math.max(0, Math.min(1, 1 - distance / radius));
+        const eased = t * t * (3 - 2 * t);
+        setWeight(200 + eased * 700);
+      });
+    });
+
+    bag.add(footer, 'pointerleave', () => {
+      document.body.classList.remove('site-footer-cursor-active');
+      gsap.to(cursor, { opacity: 0, duration: 0.2 });
+      letterStates.forEach(({ state, applyWeight }) => {
+        gsap.to(state, {
+          weight: 600,
+          duration: 0.8,
+          ease: 'power3.inOut',
+          overwrite: 'auto',
+          onUpdate: applyWeight,
+        });
+      });
+    });
+
+    const wordmarkWrap = wordmark.parentElement;
+    if (wordmarkWrap) {
+      bag.add(wordmarkWrap, 'pointerenter', () => {
+        gsap.to(cursor, { width: 28, height: 28, duration: 0.3, ease: 'power3.out' });
+      });
+      bag.add(wordmarkWrap, 'pointerleave', () => {
+        gsap.to(cursor, { width: 10, height: 10, duration: 0.3, ease: 'power3.out' });
+      });
+    }
+  }
+
+  if (emailLink && emailArrow && hasHover) {
+    const arrowXTo = gsap.quickTo(emailArrow, 'x', { duration: 0.35, ease: 'power3.out' });
+    const arrowYTo = gsap.quickTo(emailArrow, 'y', { duration: 0.35, ease: 'power3.out' });
+    bag.add(emailLink, 'pointermove', (event) => {
+      const bounds = emailArrow.getBoundingClientRect();
+      arrowXTo(Math.max(-25, Math.min(25, (event.clientX - (bounds.left + bounds.width / 2)) * 0.4)));
+      arrowYTo(Math.max(-25, Math.min(25, (event.clientY - (bounds.top + bounds.height / 2)) * 0.4)));
+    });
+    bag.add(emailLink, 'pointerleave', () => {
+      gsap.to(emailArrow, { x: 0, y: 0, duration: 0.4, ease: 'power3.out' });
+    });
+  }
+
+  if (backToTop) {
+    bag.add(backToTop, 'click', () => {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(0, {
+          duration: 1.4,
+          easing: gsap.parseEase('power4.inOut'),
+        });
+      } else if (window.ScrollToPlugin) {
+        gsap.to(window, {
+          duration: 1.4,
+          scrollTo: { y: 0 },
+          ease: 'power4.inOut',
+          overwrite: 'auto',
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   }
 }
@@ -1775,6 +2042,7 @@ export function initPortfolioMotion() {
       initNav(false, bag);
     }
     initFAQ(true, bag);
+    initFooter(false, bag);
     return () => bag.clear();
   });
 

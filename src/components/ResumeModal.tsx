@@ -21,7 +21,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   const handleDownloadCv = () => {
     const cvContent = [
-      'ANKIT NAIK — WEB DEVELOPER & DESIGNER',
+      'DIBYA NAIK — WEB DEVELOPER & DESIGNER',
       'B.Tech CSE (AI & ML) Student · Co-Lead of Cybersecurity Club',
       'Email: ankit.naik@devstudio.in',
       'Portfolio: 45+ websites shipped worldwide across 7 platforms',
@@ -43,7 +43,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Ankit_Naik_CV.txt';
+    link.download = 'Dibya_Naik_CV.txt';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -69,7 +69,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               Curriculum Vitae
             </span>
             <h2 id="resume-modal-title" className="font-headline text-headline-md text-near-black">
-              Ankit Naik
+              Dibya Naik
             </h2>
             <p className="font-mono text-mono-md text-muted-gray-dark mt-1">
               Web Developer &amp; Designer · B.Tech CSE (AI &amp; ML) · Co-Lead, Cybersecurity Club
